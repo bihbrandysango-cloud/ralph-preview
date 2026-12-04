@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Property Management Request · Kingz Mind</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@1,500&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F6F8;--card:#FFFFFF;--line:#DADDE3;--ink:#111317;--text:#2B2F36;--muted:#6B7280;--gold:#B88A2E;--gold2:#8A6417;--blue:#1D4ED8;--err:#C2410C;--ok:#15803D;--focus:rgba(17,19,23,.12)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:15px;line-height:1.45}
+.top{background:#0C0C0C;color:#fff}
+.top .in{max-width:980px;margin:0 auto;padding:18px 20px;display:flex;align-items:center;gap:22px}
+.top img{height:118px;width:auto;flex:none;display:block}
+.top .co{flex:1;min-width:0}
+.top .name{font-family:Cinzel,Georgia,serif;font-weight:600;letter-spacing:.16em;font-size:20px;color:#fff}
+.top .tag{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;color:#D4A84C;font-size:16px;margin-top:2px}
+.top .svc{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#B9B4A8}
+.top .svc b{color:#fff;font-weight:600}
+.top .contact{text-align:right;font-size:12.5px;color:#B9B4A8;white-space:nowrap}
+.top .contact a{color:#fff;text-decoration:none;display:block;font-weight:600;font-size:13.5px;margin-top:3px}
+.titlebar{background:#fff;border-bottom:1px solid var(--line)}
+.titlebar .in{max-width:980px;margin:0 auto;padding:22px 20px 20px}
+.eyebrow{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold2);font-weight:700}
+h1{font-size:30px;font-weight:700;color:var(--ink);margin:6px 0 6px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0;max-width:640px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px;font-size:13px;color:var(--text)}
+.facts span{display:flex;align-items:center;gap:7px}.facts span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.wrap{max-width:780px;margin:0 auto;padding:26px 16px 90px}
+.steps{display:flex;gap:6px;margin:0 0 8px}.steps i{flex:1;height:4px;border-radius:2px;background:#E3E5EA;transition:.4s}.steps i.on{background:var(--ink)}
+.stepname{display:flex;justify-content:space-between;color:var(--muted);font-size:12.5px;margin-bottom:16px;font-weight:600}
+.stepname span:first-child{color:var(--ink)}
+.panel{display:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px;box-shadow:0 1px 2px rgba(16,24,40,.05);animation:in .35s ease}.panel.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.panel h2{font-size:21px;font-weight:700;color:var(--ink);margin:0 0 4px}
+.panel .hint{color:var(--muted);font-size:13.5px;margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid #EEF0F3}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}.full{grid-column:1/-1}
+label{display:block;font-size:13px;color:var(--ink);margin-bottom:6px;font-weight:600}
+label .req{color:var(--err)}
+input,select,textarea{width:100%;background:#fff;border:1px solid #C9CDD4;color:var(--ink);border-radius:8px;padding:11px 12px;font:inherit;outline:none;transition:border-color .15s,box-shadow .15s}
+input::placeholder,textarea::placeholder{color:#9CA3AF}
+input:focus,select:focus,textarea:focus{border-color:var(--ink);box-shadow:0 0 0 3px var(--focus)}
+input[readonly]{background:#F3F4F6}
+.bad{border-color:var(--err)!important;box-shadow:0 0 0 3px rgba(194,65,12,.12)!important}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid #C9CDD4;border-radius:8px;padding:9px 14px;cursor:pointer;font-size:13.5px;color:var(--text);background:#fff;user-select:none;transition:.15s}
+.chip:hover{border-color:var(--ink)}
+.chip.on{border-color:var(--ink);background:var(--ink);color:#fff}
+.chips.bad{outline:1px solid var(--err);outline-offset:4px;border-radius:8px}
+.upload{border:1.5px dashed #C9CDD4;border-radius:10px;padding:16px;text-align:center;color:var(--muted);font-size:13px;cursor:pointer;background:#FAFAFB;font-weight:400}
+.upload:hover{border-color:var(--ink)}
+.upload.done{border-color:var(--ok);color:var(--ok);border-style:solid;background:#F0FDF4}
+.cond{display:none}.cond.on{display:contents}
+.box{background:#F8F9FB;border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:6px}
+.note{font-size:12.5px;color:var(--muted);font-weight:400}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px}
+.btn{background:var(--ink);color:#fff;border:0;border-radius:8px;padding:12px 22px;cursor:pointer;font:inherit;font-weight:600;transition:.15s;white-space:nowrap}
+.btn:hover{background:#2B2F36}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid #C9CDD4}
+.saved{font-size:12px;color:var(--ok);opacity:0;transition:.4s}.saved.on{opacity:1}
+.pay{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.pay div{border:1px solid #C9CDD4;border-radius:10px;padding:12px;cursor:pointer}.pay div.on{border-color:var(--ink);box-shadow:0 0 0 3px var(--focus)}
+.pay b{display:block;color:var(--ink)}.pay span{font-size:12.5px;color:var(--muted)}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;margin:10px 0;color:var(--text);font-weight:400}.check input{width:auto;margin-top:3px;accent-color:#111317}
+.done{text-align:center;padding:30px 10px}.done .ring{width:68px;height:68px;border-radius:50%;margin:0 auto 14px;background:var(--ok);display:flex;align-items:center;justify-content:center;color:#fff;font-size:32px;font-weight:700}
+.err{color:var(--err);font-size:13px;margin-top:10px;display:none;font-weight:600}.err.on{display:block}
+.secure{display:flex;gap:8px;align-items:center;justify-content:center;color:var(--muted);font-size:12px;margin-top:22px}
+.foot{border-top:1px solid var(--line);background:#fff;color:var(--muted);font-size:12.5px}
+.foot .in{max-width:980px;margin:0 auto;padding:18px 20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.grid>*,.cond>*{min-width:0}.wrap{overflow-wrap:anywhere}
+@media(max-width:700px){.top .in{flex-wrap:wrap;gap:14px;padding:16px}.top img{height:84px;width:auto}.top .name{font-size:17px}
+ .top .contact{text-align:left;width:100%;border-top:1px solid #222;padding-top:10px}.top .contact a{display:inline;margin-left:6px}
+ .grid{grid-template-columns:1fr}.pay{grid-template-columns:1fr}h1{font-size:25px}.panel{padding:20px}}
+.top .svc a{color:#B9B4A8;text-decoration:none;padding-bottom:3px;border-bottom:1px solid transparent}
+.top .svc a:hover{color:#fff}.top .svc a.on{color:#fff;font-weight:600;border-bottom-color:#D4A84C}
+.foot a{color:inherit;text-decoration:none}.foot a:hover{color:var(--ink)}
+</style></head><body>
+<header class="top"><div class="in">
+<img src="../km-crest.jpg" alt="Kingz Mind Construction crest">
+<div class="co"><div class="name">KINGZ MIND</div><div class="tag">Redefining Comfort Living</div>
+<nav class="svc" aria-label="Kingz Mind services"><a href="../apply/" class="">Rentals</a><a href="../construction/" class="">Construction</a><a href="../renovation/" class="">Renovation</a><a href="../owners/" class="on">Property management</a><a href="../land/" class="">Land</a></nav></div>
+<div class="contact">Questions before you start?<a href="https://wa.me/237653527661">WhatsApp us</a></div>
+</div></header>
+<div class="titlebar"><div class="in">
+<div class="eyebrow">Property management · For owners</div>
+<h1>Property Management Request</h1>
+<p class="sub">Own a house, studios or a building you want rented out and looked after? Tell us about the property and what you need. Owners living abroad are welcome.</p>
+<div class="facts"><span>4 short steps</span><span>Reply within 24 hours</span><span>For owners in Cameroon and abroad</span></div>
+</div></div>
+<div class="wrap">
+<div class="steps" id="bar"></div><div class="stepname"><span id="sname"></span><span id="scount"></span></div>
+<form id="f" novalidate>
+<section class="panel" data-name="Your property">
+<h2>Your property</h2><p class="hint">Tell us what you own and where it is.</p>
+<div class="grid">
+<div class="full"><label>Type of property <span class="req">*</span></label><div class="chips" data-chips="ptype" data-multi><span class="chip">Studio(s)</span><span class="chip">Apartment(s)</span><span class="chip">House or villa</span><span class="chip">Whole building</span><span class="chip">Shop or commercial space</span></div></div>
+<div><label>Number of units <span class="req">*</span></label><input type="number" min="1" name="units" required value="1"></div>
+<div><label>Current rent per unit</label><input name="rent" placeholder="FCFA per month, if rented"></div>
+<div><label>Town <span class="req">*</span></label><input name="town" required placeholder="e.g. Buea"></div>
+<div><label>Quarter</label><input name="quarter" placeholder="e.g. Molyko"></div>
+<div class="full"><label>Nearby landmark</label><input name="landmark" placeholder="e.g. behind the Total station"></div>
+<div class="full"><label>What state is it in now? <span class="req">*</span></label><div class="chips" data-chips="state"><span class="chip">Empty and ready to rent</span><span class="chip">Has tenants</span><span class="chip">Needs repairs first</span><span class="chip">Still being built</span></div></div>
+<div class="full"><label>Photos of the property</label><label class="upload" data-up="Property photos"><input type="file" accept="image/*,application/pdf" multiple hidden><span>Tap to add photos of the property (JPG, PNG or PDF, up to 5 MB each)</span></label></div>
+</div></section>
+<section class="panel" data-name="What you need">
+<h2>What you need</h2><p class="hint">Choose everything you want us to handle.</p>
+<div class="grid">
+<div class="full"><label>Services <span class="req">*</span></label><div class="chips" data-chips="services" data-multi><span class="chip">Find tenants</span><span class="chip">Check tenants before they move in</span><span class="chip">Collect rent</span><span class="chip">Repairs and maintenance</span><span class="chip">Monthly report</span><span class="chip">Follow up with difficult tenants</span><span class="chip">Full management</span></div></div>
+<div class="full"><label>How would you like to receive your rent?</label><div class="chips" data-chips="payout" data-multi><span class="chip">MTN Mobile Money</span><span class="chip">Orange Money</span><span class="chip">Bank transfer</span></div></div>
+<div><label>When do you want to start? <span class="req">*</span></label><select name="start" required><option value="">Choose</option><option>As soon as possible</option><option>Within a month</option><option>In 1 to 3 months</option><option>Just asking for now</option></select></div>
+<div><label>Is the property managed by someone now?</label><select name="current"><option value="">Choose</option><option>No</option><option>Yes, by family</option><option>Yes, by an agent</option></select></div>
+</div></section>
+<section class="panel" data-name="Your details">
+<h2>Your details</h2><p class="hint">We'll contact you to discuss your property and our terms.</p>
+<div class="grid">
+<div class="full"><label>Full name <span class="req">*</span></label><input name="name" required placeholder="e.g. Ngono Marie-Claire"></div>
+<div><label>Phone number <span class="req">*</span></label><input name="phone" required placeholder="+237 6__ __ __ __"></div>
+<div><label>WhatsApp number</label><input name="wa" placeholder="Same as phone? Leave empty"></div>
+<div><label>Email</label><input type="email" name="email" placeholder="optional"></div>
+<div><label>Preferred language</label><select name="langpref"><option>English</option><option>Français</option></select></div>
+<div class="full"><label>Where do you live now? <span class="req">*</span></label><div class="chips" data-chips="based"><span class="chip">In Cameroon</span><span class="chip">Abroad (diaspora)</span></div></div>
+<div class="full"><label>How should we contact you? <span class="req">*</span></label><div class="chips" data-chips="contactby" data-multi><span class="chip">WhatsApp</span><span class="chip">Phone call</span><span class="chip">Email</span></div></div>
+<div><label>Best time to reach you</label><select name="besttime"><option value="">Any time</option><option>Morning (8am to 12pm)</option><option>Afternoon (12pm to 5pm)</option><option>Evening (after 5pm)</option></select></div>
+</div></section>
+<section class="panel" data-name="Confirm">
+<h2>Check and send</h2><p class="hint">One last step. We read every request and reply within 24 hours.</p>
+<div class="grid">
+<div class="full"><label>Anything else we should know?</label><textarea name="extra" rows="3" placeholder="Optional"></textarea></div>
+<div class="full"><label>How did you hear about us?</label><select name="heard"><option value="">Choose</option><option>WhatsApp</option><option>Facebook</option><option>Instagram / TikTok</option><option>Google</option><option>Friend or family</option><option>Signboard</option></select></div>
+<div class="full"><label class="check"><input type="checkbox" required name="c1"> The information in this request is true, to the best of my knowledge.</label>
+<label class="check"><input type="checkbox" required name="c2"> Kingz Mind may contact me about this request by the method I chose.</label>
+<label class="check"><input type="checkbox" required name="c3"> I understand Kingz Mind keeps my information private and uses it only to answer this request.</label></div>
+</div></section>
+<section class="panel" data-name="Sent">
+<div class="done"><div class="ring">✓</div><h2>Request sent</h2><p class="hint" style="margin:6px 0 0;border:0">Reference <b style="color:var(--ink)" id="ref">…</b>. We'll reply within 24 hours.</p>
+<a class="btn" id="wabtn" target="_blank" rel="noopener" style="display:inline-block;margin-top:16px;text-decoration:none;background:#25D366;color:#06210f">Send my reference to Kingz Mind on WhatsApp</a>
+<p class="note" style="margin-top:12px">Keep your reference. We'll contact you on <span id="wphone">your phone</span>.</p></div>
+</section>
+</form>
+<p class="err" id="err">Please fill in the fields marked in red.</p>
+<div class="nav" id="nav"><button class="btn ghost" id="back" type="button">← Back</button><span class="saved" id="saved">✓ Saved on this device</span><button class="btn" id="next" type="button">Continue →</button></div>
+<p class="secure">Sent securely to Kingz Mind. Your details are used only to answer this request.</p>
+</div>
+<footer class="foot"><div class="in"><span>© 2026 Kingz Mind Construction · Cameroon</span><span><a href="../apply/">Rentals</a> · <a href="../construction/">Construction</a> · <a href="../renovation/">Renovation</a> · <a href="../owners/">Property management</a> · <a href="../land/">Land</a></span></div></footer>
+<script>
+const P=[...document.querySelectorAll('.panel')],N=P.length-1;let i=0;
+const bar=document.getElementById('bar');for(let k=0;k<N;k++)bar.insertAdjacentHTML('beforeend','<i></i>');
+function show(){P.forEach((p,k)=>p.classList.toggle('on',k===i));[...bar.children].forEach((b,k)=>b.classList.toggle('on',k<=i));
+ document.getElementById('sname').textContent=P[i].dataset.name;document.getElementById('scount').textContent=i<N?`Step ${i+1} of ${N}`:'Done';
+ document.getElementById('back').style.visibility=i>0&&i<N?'visible':'hidden';document.getElementById('nav').style.display=i===N?'none':'flex';
+ document.getElementById('next').textContent=i===N-1?'Send request':'Continue →';window.scrollTo({top:0,behavior:'smooth'});}
+// chips
+document.querySelectorAll('[data-chips]').forEach(g=>g.addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;
+ if(g.hasAttribute('data-multi'))c.classList.toggle('on');else{g.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));c.classList.add('on')}
+ const t=g.dataset.toggleChip;if(t)document.querySelectorAll(`[data-cond="${t}"]`).forEach(x=>x.classList.toggle('on',c.textContent.startsWith('Yes')));
+ if(g.hasAttribute('data-switch')){const v=c.dataset.v;document.querySelectorAll('[data-case]').forEach(x=>x.classList.toggle('on',x.dataset.case===v));
+  const gn=document.getElementById('gneed');if(gn)gn.textContent=(v==='stu'||v==='none')?'required for you':'optional';}
+ g.classList.remove('bad');save();}));
+// uploads (demo)
+const ENDPOINT='https://script.google.com/macros/s/AKfycbxP1e4l8LcJSP0PQjdhZDRwPYhTjEpP_qO4qj_M1OfELATID9eFB4Jd9A2q6igybr55Wg/exec';const WA_NUMBER='237653527661';
+const FILES={};
+async function shrink(file){if(!file.type.startsWith('image/'))return file;const img=await createImageBitmap(file);const k=Math.min(1,1600/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.82));return new File([b],file.name.replace(/\.[^.]+$/,'')+'.jpg',{type:'image/jpeg'})}
+const b64=f=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result.split(',')[1]);fr.readAsDataURL(f)});
+document.querySelectorAll('[data-up]').forEach(u=>u.querySelector('input').addEventListener('change',async e=>{const label=u.dataset.up;FILES[label]=[];const span=u.querySelector('span');
+ for(const f of e.target.files){if(f.size>5*1024*1024&&!f.type.startsWith('image/')){span.textContent='✗ '+f.name+' is over 5 MB. Please choose a smaller file.';u.classList.remove('done');return}FILES[label].push(await shrink(f))}
+ u.classList.add('done');span.textContent='✓ '+FILES[label].map(f=>f.name).join(', ')+' added. Tap to change.'}));
+function labelFor(el){const box=el.closest('div');const l=box&&box.querySelector('label');return (l?l.textContent:el.name).replace(/\*/g,'').replace(/\s+/g,' ').trim()}
+async function collect(){const f={'Form':'Property management request'};
+ document.querySelectorAll('#f input:not([type=file]),#f select,#f textarea').forEach(el=>{if(el.type==='checkbox'){f[labelFor(el)||el.name]=el.checked?'Yes':'No';return}if(!el.value)return;if(el.closest('.cond')&&!el.closest('.cond').classList.contains('on'))return;
+  let k=el.name==='name'?'Full name':labelFor(el);if(el.name==='r1')k='Reference 1';if(el.name==='r1p')k='Reference 1 phone';if(el.name==='r2')k='Reference 2';if(el.name==='r2p')k='Reference 2 phone';f[k]=el.value});
+ document.querySelectorAll('[data-chips]').forEach(g=>{const on=[...g.querySelectorAll('.chip.on')].map(c=>c.textContent);if(!on.length)return;const box=g.parentElement;const l=box.querySelector('label');f[(l?l.textContent:g.dataset.chips).replace(/\*/g,'').trim()]=on.join(', ')});
+ const pay=document.querySelector('[data-pay].on');if(pay)f['Fee paid with']=pay.querySelector('b').textContent;
+ const files=[];for(const [label,list] of Object.entries(FILES))for(const fl of list)files.push({label,name:fl.name,type:fl.type,data:await b64(fl)});
+ return {fields:f,files}}
+document.querySelectorAll('[data-pay]').forEach(d=>d.addEventListener('click',()=>{document.querySelectorAll('[data-pay]').forEach(x=>x.classList.remove('on'));d.classList.add('on')}));
+const sd=document.querySelector('[name=sigdate]');if(sd)sd.value=new Date().toLocaleDateString('en-GB');
+// validation per step
+function valid(){let ok=true;P[i].querySelectorAll('[required]').forEach(el=>{const bad=el.type==='checkbox'?!el.checked:!el.value.trim();el.classList.toggle('bad',bad);if(bad)ok=false});
+ P[i].querySelectorAll('[data-chips]').forEach(g=>{const lab=g.parentElement.querySelector('.req');if(lab&&!g.querySelector('.on')){g.classList.add('bad');ok=false}});
+ document.getElementById('err').classList.toggle('on',!ok);return ok}
+document.getElementById('next').onclick=async()=>{if(!valid())return;
+ if(i===N-1){const b=document.getElementById('next');b.disabled=true;b.textContent='Sending… please wait';
+  try{const payload=await collect();const r=await fetch(ENDPOINT,{method:'POST',body:JSON.stringify(payload)});const j=await r.json();if(!j.ok)throw new Error(j.error||'failed');
+   document.getElementById('ref').textContent=j.ref;const nm=payload.fields['Full name']||'';document.getElementById('wphone').textContent=payload.fields['Phone number']||'your phone';
+   document.getElementById('wabtn').href='https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent('Hello Kingz Mind, I just sent a property management request. My reference is '+j.ref+'. Name: '+nm+'.');
+   try{localStorage.removeItem('km-own')}catch(e){}}
+  catch(e){b.disabled=false;b.textContent='Send request';const er=document.getElementById('err');er.textContent='Sorry, it did not send. Check your internet and try again, or send us a WhatsApp message.';er.classList.add('on');return}}
+ i++;show()};
+document.getElementById('back').onclick=()=>{i--;show()};
+// save as you go (per-phone draft)
+let t;function save(){clearTimeout(t);t=setTimeout(()=>{try{const d={};new FormData(document.getElementById('f')).forEach((v,k)=>d[k]=v);localStorage.setItem('km-own',JSON.stringify(d));}catch(e){}const s=document.getElementById('saved');s.classList.add('on');setTimeout(()=>s.classList.remove('on'),1400)},500)}
+document.getElementById('f').addEventListener('input',e=>{e.target.classList.remove('bad');save()});
+try{const d=JSON.parse(localStorage.getItem('km-own')||'{}');Object.entries(d).forEach(([k,v])=>{const el=document.querySelector(`[name="${k}"]`);if(el&&el.type!=='checkbox')el.value=v})}catch(e){}
+show();
+</script></body></html>
