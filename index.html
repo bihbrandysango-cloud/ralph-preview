@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Website Preview · Ralph Agbor</title>
+<title>Website Preview · Kingz Mind Construction</title>
 <meta name="robots" content="noindex, nofollow">
 <style>
 :root{--bg:#150B12;--bg2:#1C0F18;--card:#22131D;--line:#3D2634;--cream:#F4F0E8;--muted:#A9A399;--pink:#E879D6;--gold:#F7B955;--bronze:#9A7650;--grad:linear-gradient(100deg,#E879D6,#F7B955);}
@@ -22,9 +22,9 @@ body{margin:0;background:#EEEAE6;color:#2B1A24;font-family:Calibri,"Segoe UI",Ar
 .url{flex:1;background:#140a11;color:#a9a399;border-radius:6px;padding:5px 10px;font-size:12.5px;margin-left:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .site{color:var(--cream);background:var(--bg);position:relative;overflow:hidden;min-height:640px}
 /* intro */
-.intro{position:absolute;inset:0;background:var(--bg);z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;transition:opacity .8s,visibility .8s}
+.intro{position:absolute;inset:0;background:var(--bg);z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:90px;gap:22px;transition:opacity .8s,visibility .8s}
 .intro.gone{opacity:0;visibility:hidden}
-.intro .mark{width:84px;height:84px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:30px;color:var(--bg);animation:pop 1s ease both}
+.intro .mark{width:min(340px,70%);height:auto;animation:pop 1s ease both}
 .intro .word{font-family:Georgia,serif;letter-spacing:.3em;font-size:20px;animation:rise 1s .4s ease both}
 .intro .line{width:0;height:2px;background:var(--grad);animation:grow 1.4s .7s ease forwards}
 .intro .skip{position:absolute;right:20px;bottom:18px;font-size:12px;letter-spacing:.2em;color:var(--muted);cursor:pointer}
@@ -36,7 +36,8 @@ body{margin:0;background:#EEEAE6;color:#2B1A24;font-family:Calibri,"Segoe UI",Ar
 .logo{display:flex;align-items:center;gap:10px}
 .logo i{width:34px;height:34px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;font-style:normal;font-family:Georgia,serif;color:var(--bg);font-size:13px}
 .logo b{font-family:Georgia,serif;font-weight:400;letter-spacing:.14em;font-size:14px;display:block}
-.logo small{font-size:9.5px;letter-spacing:.22em;color:var(--gold)}
+.logo small{font-size:9.5px;letter-spacing:.32em;color:#FE9800}
+.logo img{height:40px;width:auto;display:block}
 .links{display:flex;gap:18px;font-size:13.5px;color:var(--muted);flex-wrap:wrap}
 .links a{cursor:pointer;position:relative;padding:4px 0;transition:color .2s}
 .links a:hover,.links a.on{color:var(--cream)}
@@ -170,15 +171,15 @@ body{margin:0;background:#EEEAE6;color:#2B1A24;font-family:Calibri,"Segoe UI",Ar
 <div class="browser">
  <div class="bar"><span class="dot" style="background:#e06c5e"></span><span class="dot" style="background:#e5c14f"></span><span class="dot" style="background:#5fbf68"></span><span class="url" id="url">ralphagbor.com</span></div>
  <div class="site" id="site">
-  <div class="intro" id="intro"><div class="mark">RA</div><div class="word">RALPH AGBOR</div><div class="line"></div><div class="p" style="font-size:12px;letter-spacing:.2em">REAL ESTATE &amp; CONSTRUCTION</div><div class="skip" id="skip">SKIP INTRO →</div></div>
+  <div class="intro" id="intro"><img class="mark" src="km-logo-orange.webp" alt="Kingz Mind Construction, Redefining Comfort Living"><div class="line"></div><div class="skip" id="skip">SKIP INTRO →</div></div>
   <div class="nav">
-   <div class="logo"><i>RA</i><div><b>RALPH AGBOR</b><small>REAL ESTATE &amp; CONSTRUCTION</small></div></div>
+   <div class="logo"><img src="km-emblem-orange.webp" alt="Kingz Mind crest"><div><b>KINGZ MIND</b><small>CONSTRUCTION</small></div></div>
    <div class="links" id="links"></div>
    <div style="display:flex;gap:10px;align-items:center"><span class="lang"><b>EN</b> · FR</span><span class="btn" data-go="7">Book a viewing</span></div>
   </div>
   <div id="frames"></div>
   <div class="foot">
-   <div><div class="logo" style="margin-bottom:10px"><i>RA</i><div><b>RALPH AGBOR</b><small>REAL ESTATE &amp; CONSTRUCTION</small></div></div>Homes built, rented and looked after in Cameroon. Prices in FCFA. Pay rent and deposits by MTN or Orange Mobile Money.</div>
+   <div><div class="logo" style="margin-bottom:10px"><img src="km-emblem-orange.webp" alt="Kingz Mind crest"><div><b>KINGZ MIND</b><small>CONSTRUCTION</small></div></div>Homes built, rented and looked after in Cameroon. Prices in FCFA. Pay rent and deposits by MTN or Orange Mobile Money.</div>
    <div><b>Explore</b>Rentals<br>Construction<br>Services</div>
    <div><b>Clients</b>Build tracker<br>Tenant portal<br>Contact</div>
    <div><b>Talk to us</b>+237 ··· ··· ···<br>WhatsApp, 7 days a week<br>Facebook · Instagram · TikTok</div>
