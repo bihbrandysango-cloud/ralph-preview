@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Property · Kingz Mind Construction</title>
+<meta name="description" content="A property by Kingz Mind Construction.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=4.2">
+</head>
+<body data-page="projects" data-hero="light">
+<main>
+<section class="sec" style="padding-top:140px"><div class="wrap" id="pd"><div class="empty">Loading…</div></div></section>
+</main>
+<script src="assets/config.js?v=4.2"></script><script src="assets/demo-data.js?v=4.2"></script><script src="assets/data.js?v=4.2"></script><script src="assets/site.js?v=4.2"></script>
+<script>
+(async()=>{const K=KM,box=document.getElementById('pd'),slug=new URLSearchParams(location.search).get('p');
+ let p=null;try{p=slug&&await K.property(slug)}catch(e){console.error(e)}
+ if(!p){box.innerHTML='<div class="empty">This property was not found. <a href="projects.html" style="text-decoration:underline">See all projects</a>.</div>';return}
+ document.title=p.title+' · Kingz Mind Construction';
+ const g=(p.gallery&&p.gallery.length?p.gallery:[{url:p.cover_url,caption:p.title}]).filter(x=>x.url);
+ const where=[p.quarter,p.town].filter(Boolean).join(', ')||'Town to confirm';
+ const price=p.price_fcfa?K.fcfa(p.price_fcfa)+(p.price_note?' '+K.esc(p.price_note):''):'Price on request';
+ const isRent=p.kind==='rent',waText=`Hello Kingz Mind, I am interested in ${p.title}${p.unit_types?' ('+p.unit_types+')':''}. Is it still available?`;
+ box.innerHTML=`<p class="cap-s"><a href="${isRent?'rentals.html':'projects.html'}">← ${isRent?'Rentals':'Projects'}</a></p>
+ <div class="pd" style="margin-top:20px"><div>
+  <div class="gal-main"><img id="gm" src="${K.esc(K.url(g[0].url))}" alt="${K.esc(g[0].caption||p.title)}"><span class="lbl" id="gl">${K.esc(g[0].caption||'')}</span></div>
+  ${g.length>1?`<div class="thumbs">${g.map((x,i)=>`<button data-i="${i}"${i?'':' class="on"'} aria-label="Photo ${i+1}"><img src="${K.esc(K.url(x.url))}" alt="" loading="lazy"></button>`).join('')}</div>`:''}
+  <div class="prose" style="margin-top:34px">${(p.description||p.summary||'').split(/\n\s*\n/).map(t=>`<p>${K.esc(t)}</p>`).join('')}</div>
+  ${p.features&&p.features.length?`<ul class="feat">${p.features.map(f=>`<li>${K.esc(f)}</li>`).join('')}</ul>`:''}
+ </div>
+ <aside class="sticky-box"><p class="cap-s" style="color:var(--orange-dk)">${K.esc(K.LABEL[p.kind]||'')} · ${K.esc(K.STATUS[p.status]||'')}</p>
+  <h1 style="font-family:var(--serif);font-weight:500;font-size:clamp(40px,4.4vw,60px);color:var(--ink);margin:10px 0 20px;line-height:1.02">${K.esc(p.title)}</h1>
+  <div class="facts"><div><span>Where</span><b>${K.esc(where)}</b></div>${p.unit_types?`<div><span>Units</span><b>${K.esc(p.unit_types)}</b></div>`:''}${p.bedrooms?`<div><span>Bedrooms</span><b>${K.esc(p.bedrooms)}</b></div>`:''}<div><span>Price</span><b>${price}</b></div>${p.image_label&&p.image_label!=='Photo'?`<div><span>Images</span><b>${K.esc(p.image_label)}</b></div>`:''}</div>
+  <button class="btn solid" data-book data-service="${isRent?'Rentals':'Other'}" data-property="${K.esc(p.slug)}" data-message="${K.esc('About '+p.title)}" style="margin-top:22px">Book a viewing</button>
+  ${isRent?'<a class="btn dark" href="apply/">Apply to rent</a>':''}
+  <a class="btn dark" href="${K.wa(waText)}" target="_blank" rel="noopener">Ask on WhatsApp</a>
+ </aside></div>`;
+ box.querySelectorAll('.thumbs button').forEach(b=>b.onclick=()=>{const x=g[b.dataset.i];document.getElementById('gm').src=K.url(x.url);document.getElementById('gl').textContent=x.caption||'';box.querySelectorAll('.thumbs button').forEach(y=>y.classList.toggle('on',y===b))});
+})();
+</script>
+</body></html>

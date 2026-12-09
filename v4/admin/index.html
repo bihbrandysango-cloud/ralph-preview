@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin · Kingz Mind</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0C0C0C;--text:#2A2A2A;--muted:#6A6A6A;--line:#E7E3DD;--soft:#F6F4F0;--orange:#FE9800;--orange-dk:#A86400;--red:#C0392B;--green:#1E7A3C;--serif:"Cormorant Garamond",Georgia,serif;--sans:Jost,"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;font-family:var(--sans);color:var(--text);background:var(--soft);font-size:15px}
+a{color:inherit}button,input,select,textarea{font:inherit}
+.hidden{display:none!important}
+/* login */
+.login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:var(--ink)}
+.login .box{background:#fff;width:min(420px,100%);padding:40px}
+.login img{height:64px}.login h1{font-family:var(--serif);font-weight:500;font-size:36px;margin:14px 0 4px;color:var(--ink)}
+.login p{color:var(--muted);margin:0 0 22px}
+label{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+input,select,textarea{width:100%;height:44px;border:1px solid #D9D4CC;background:#fff;padding:0 12px;font-size:15px;color:var(--ink)}
+textarea{height:auto;padding:10px 12px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--orange);outline-offset:-1px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 18px;border:1px solid var(--ink);background:#fff;color:var(--ink);font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;cursor:pointer;text-decoration:none}
+.btn.solid{background:var(--orange);border-color:var(--orange)}.btn.dark{background:var(--ink);color:#fff}
+.btn.red{border-color:var(--red);color:var(--red)}.btn.sm{height:34px;padding:0 12px;font-size:11px}
+.btn:disabled{opacity:.5;cursor:wait}
+.err{color:var(--red);font-size:14px;margin-top:12px}.ok{color:var(--green)}
+.demo{background:#FFF4E0;border:1px solid var(--orange);padding:10px 14px;font-size:13.5px;margin-bottom:18px}
+/* layout */
+.app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+aside{background:var(--ink);color:#BDBDBD;padding:24px 0;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+aside .brand{display:flex;align-items:center;gap:10px;padding:0 22px 24px;color:#fff;font-family:var(--serif);font-size:20px;letter-spacing:.08em}
+aside .brand img{height:38px}
+aside nav button{display:flex;justify-content:space-between;width:100%;text-align:left;background:none;border:0;color:inherit;padding:13px 22px;cursor:pointer;font-size:14px;letter-spacing:.06em}
+aside nav button.on{background:#1C1C1C;color:#fff;box-shadow:inset 3px 0 0 var(--orange)}
+aside nav button:hover{color:#fff}
+.badge{background:var(--orange);color:var(--ink);border-radius:10px;font-size:11px;padding:1px 7px;font-weight:600}
+aside .foot{margin-top:auto;padding:0 22px;font-size:13px}
+aside .foot a,aside .foot button{color:#BDBDBD;background:none;border:0;padding:6px 0;cursor:pointer;display:block;text-decoration:none}
+main{padding:34px 40px 80px;min-width:0}
+h2{font-family:var(--serif);font-weight:500;font-size:40px;color:var(--ink);margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 24px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.bar input,.bar select{width:auto;min-width:180px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:30px}
+.stat{background:#fff;padding:22px;border:1px solid var(--line);cursor:pointer}
+.stat b{display:block;font-family:var(--serif);font-size:44px;color:var(--ink);line-height:1}
+.stat span{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line)}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top;font-size:14px}
+th{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:500;background:#FBFAF8}
+tr.row{cursor:pointer}tr.row:hover td{background:#FFFBF3}
+.thumb{width:64px;height:48px;object-fit:cover;background:#ddd;display:block}
+.pill{display:inline-block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:10px;background:#EEE;white-space:nowrap}
+.pill.new{background:var(--orange);color:var(--ink)}.pill.available,.pill.confirmed,.pill.contacted{background:#E3F2E7;color:var(--green)}
+.pill.closed,.pill.done,.pill.let,.pill.sold,.pill.cancelled{background:#EEE;color:#777}.pill.hidden{background:#FDECEA;color:var(--red)}
+.empty{background:#fff;border:1px dashed var(--line);padding:40px;text-align:center;color:var(--muted)}
+/* editor drawer */
+.drawer{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50;display:flex;justify-content:flex-end}
+.drawer .panel{background:#fff;width:min(760px,100%);height:100%;overflow:auto;padding:30px 34px 120px}
+.drawer h3{font-family:var(--serif);font-weight:500;font-size:34px;margin:0 0 20px;color:var(--ink)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}.grid .full{grid-column:1/-1}
+.hint{font-size:12.5px;color:var(--muted);margin-top:5px}
+.check{display:flex;gap:8px;align-items:center;text-transform:none;letter-spacing:0;font-size:14px;color:var(--text)}
+.check input{width:18px;height:18px}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.gal .it{position:relative;border:1px solid var(--line);background:#fafafa}
+.gal .it img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.gal .it input{height:32px;font-size:12.5px;border:0;border-top:1px solid var(--line)}
+.gal .it .tools{position:absolute;top:4px;right:4px;display:flex;gap:4px}
+.gal .it .tools button{width:26px;height:26px;border:0;background:rgba(0,0,0,.65);color:#fff;cursor:pointer;font-size:13px}
+.gal .it.cover{outline:3px solid var(--orange)}
+.gal .it .cv{position:absolute;left:4px;top:4px;background:var(--orange);font-size:10px;padding:2px 6px;letter-spacing:.1em;text-transform:uppercase}
+.up{border:2px dashed #D9D4CC;display:flex;align-items:center;justify-content:center;flex-direction:column;aspect-ratio:4/3;cursor:pointer;color:var(--muted);font-size:13px;text-align:center;padding:8px}
+.up:hover{border-color:var(--orange)}
+.actions{position:sticky;bottom:-120px;background:#fff;padding:16px 0;border-top:1px solid var(--line);display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.kv{display:grid;grid-template-columns:200px 1fr;border-top:1px solid var(--line)}
+.kv div{padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.kv div:nth-child(odd){color:var(--muted);padding-right:12px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;z-index:80;font-size:14px;display:none}
+.toast.on{display:block}
+.menu{display:none}
+@media(max-width:860px){
+ .app{grid-template-columns:1fr}aside{position:fixed;inset:0 auto 0 0;width:260px;z-index:60;transform:translateX(-100%);transition:transform .25s}aside.open{transform:none}
+ .menu{display:inline-flex;margin-bottom:16px}main{padding:20px 16px 80px}
+ .stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.gal{grid-template-columns:1fr 1fr}.kv{grid-template-columns:1fr}
+ table.resp thead{display:none}table.resp tr{display:block;border-bottom:1px solid var(--line)}table.resp td{display:block;border:0;padding:6px 14px}
+ .drawer .panel{padding:22px 18px 120px}
+}
+</style></head>
+<body>
+
+<!-- LOGIN -->
+<section class="login" id="login">
+ <form class="box" id="lf" novalidate>
+  <img src="../assets/km-emblem-orange.webp" alt="Kingz Mind">
+  <h1>Admin sign in</h1><p>Kingz Mind website: listings, enquiries and bookings.</p>
+  <div id="ldemo" class="demo hidden">Demo mode: no database is connected yet. Any email works and nothing leaves this browser.</div>
+  <label for="le">Email</label><input id="le" type="email" autocomplete="username" required>
+  <div style="height:12px"></div>
+  <label for="lp">Password</label><input id="lp" type="password" autocomplete="current-password" required>
+  <div style="height:18px"></div>
+  <button class="btn solid" style="width:100%">Sign in</button>
+  <p class="err hidden" id="lerr"></p>
+  <p style="margin:16px 0 0;font-size:13px"><a href="#" id="forgot">Forgot password?</a> · <a href="../index.html">Back to website</a></p>
+ </form>
+</section>
+
+<!-- APP -->
+<div class="app hidden" id="app">
+ <aside id="side">
+  <div class="brand"><img src="../assets/km-emblem-orange.webp" alt=""><span>KINGZ MIND</span></div>
+  <nav id="tabs">
+   <button data-t="home" class="on">Overview</button>
+   <button data-t="properties">Properties</button>
+   <button data-t="enquiries">Enquiries <span class="badge hidden" data-c="enquiries"></span></button>
+   <button data-t="appointments">Appointments <span class="badge hidden" data-c="appointments"></span></button>
+   <button data-t="subscribers">Newsletter</button>
+   <button data-t="news">News</button>
+  </nav>
+  <div class="foot"><span id="who" style="display:block;padding:6px 0;color:#777;word-break:break-all"></span><a href="../index.html" target="_blank">View website ↗</a><button id="out">Sign out</button></div>
+ </aside>
+ <main id="main"></main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="../assets/config.js?v=4.2"></script><script src="../assets/demo-data.js?v=4.2"></script><script src="../assets/data.js?v=4.2"></script>
+<script>
+const K=KM,A=KM.admin,$=s=>document.querySelector(s),esc=K.esc;
+const main=$('#main');let tab='home';const cache={};
+const toast=(t,ms=2600)=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),ms)};
+const when=d=>d?new Date(d).toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):'';
+const day=d=>K.date(d);
+const telLink=p=>p?`<a href="tel:${esc(p.replace(/[^\d+]/g,''))}">${esc(p)}</a>`:'';
+const waLink=(p,t)=>p?`<a target="_blank" rel="noopener" href="https://wa.me/${esc(p.replace(/\D/g,'').replace(/^(6\d{8})$/,'237$1'))}?text=${encodeURIComponent(t||'')}">WhatsApp</a>`:'';
+
+/* ---------- sign in ---------- */
+if(K.DEMO)$('#ldemo').classList.remove('hidden');
+async function boot(){
+ let s=null;try{s=await A.session()}catch(e){console.error(e)}
+ if(s&&!s.notAdmin){$('#login').classList.add('hidden');$('#app').classList.remove('hidden');$('#who').textContent=s.email+(K.DEMO?' (demo)':'');go(location.hash.slice(1)||'home')}
+ else{$('#login').classList.remove('hidden');$('#app').classList.add('hidden');if(s&&s.notAdmin){showErr('This account is not an admin. Ask Brandy to add it.');await A.signOut()}}
+}
+function showErr(t){const e=$('#lerr');e.textContent=t;e.classList.remove('hidden')}
+$('#lf').onsubmit=async e=>{e.preventDefault();$('#lerr').classList.add('hidden');const b=e.target.querySelector('button');b.disabled=true;
+ try{await A.signIn($('#le').value.trim(),$('#lp').value);await boot()}catch(err){showErr(/invalid/i.test(err.message)?'Wrong email or password.':err.message)}b.disabled=false};
+$('#forgot').onclick=async e=>{e.preventDefault();const m=$('#le').value.trim();if(!m)return showErr('Type your email first, then click "Forgot password".');
+ try{await A.resetPassword(m);showErr('If this email is an admin, a reset link is on its way.')}catch(err){showErr(err.message)}};
+$('#out').onclick=async()=>{await A.signOut();location.hash='';boot()};
+$('#tabs').onclick=e=>{const b=e.target.closest('button');if(b){go(b.dataset.t);$('#side').classList.remove('open')}};
+addEventListener('hashchange',()=>{const t=location.hash.slice(1);if(t&&t!==tab)go(t)});
+
+async function load(t,force){if(force||!cache[t])cache[t]=await A.list(t);return cache[t]}
+async function counts(){for(const t of['enquiries','appointments']){const n=(await load(t)).filter(r=>r.status==='new').length;const b=document.querySelector(`[data-c="${t}"]`);b.textContent=n;b.classList.toggle('hidden',!n)}}
+async function go(t){
+ tab=t;location.hash=t;document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+ main.innerHTML='<p class="sub">Loading…</p>';
+ try{await ({home,properties,enquiries,appointments,subscribers,news}[t]||home)();await counts()}
+ catch(e){console.error(e);main.innerHTML=`<div class="empty">Could not load: ${esc(e.message)}<br><br><button class="btn" onclick="go('${t}')">Try again</button></div>`}
+}
+const head=(title,sub,extra='')=>`<button class="btn sm menu" onclick="document.getElementById('side').classList.add('open')">☰ Menu</button>${K.DEMO?'<div class="demo">Demo mode: changes are saved in this browser only. They will not appear for visitors until the database is connected.</div>':''}<div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start"><div><h2>${title}</h2><p class="sub">${sub}</p></div><div>${extra}</div></div>`;
+
+/* ---------- overview ---------- */
+async function home(){
+ const [p,e,a,s]=await Promise.all(['properties','enquiries','appointments','subscribers'].map(t=>load(t,true)));
+ const ne=e.filter(r=>r.status==='new'),na=a.filter(r=>r.status==='new');
+ main.innerHTML=head('Overview','What needs your attention today.')+`<div class="stats">
+  <div class="stat" onclick="go('enquiries')"><b>${ne.length}</b><span>New enquiries</span></div>
+  <div class="stat" onclick="go('appointments')"><b>${na.length}</b><span>New bookings</span></div>
+  <div class="stat" onclick="go('properties')"><b>${p.filter(x=>x.status==='available'&&x.published!==false).length}</b><span>Available listings</span></div>
+  <div class="stat" onclick="go('subscribers')"><b>${s.length}</b><span>Newsletter</span></div></div>
+  <h3 style="font-family:var(--serif);font-weight:500;font-size:26px;margin:0 0 10px">Latest requests</h3>
+  ${[...ne.map(r=>({...r,_t:'enquiries',_w:r.form})),...na.map(r=>({...r,_t:'appointments',_w:'Booking · '+(r.service||'')}))].sort((x,y)=>String(y.created_at).localeCompare(x.created_at)).slice(0,8)
+   .map(r=>`<div class="stat" style="margin-bottom:8px;display:flex;justify-content:space-between;gap:10px;align-items:center" onclick="go('${r._t}')"><div><b style="font-size:22px;font-family:var(--sans);font-weight:500">${esc(r.name||'No name')}</b><span>${esc(r._w)} · ${when(r.created_at)}</span></div><span class="pill new">new</span></div>`).join('')||'<div class="empty">Nothing new. All caught up.</div>'}`;
+}
+
+/* ---------- properties ---------- */
+async function properties(){
+ const rows=await load('properties',true);
+ main.innerHTML=head('Properties','Everything shown on Projects, Rentals and the home page.','<button class="btn solid" id="addp">+ Add property</button>')+
+ (rows.length?`<table class="resp"><thead><tr><th></th><th>Title</th><th>Type</th><th>Status</th><th>Town</th><th>Price</th><th>Home page</th></tr></thead><tbody>${rows.map(p=>`<tr class="row" data-id="${esc(p.id)}">
+  <td><img class="thumb" src="${esc(K.url(p.cover_url))}" alt=""></td><td><b>${esc(p.title)}</b>${p.published===false?' <span class="pill hidden">hidden</span>':''}</td><td>${esc(K.LABEL[p.kind]||p.kind)}</td>
+  <td><span class="pill ${esc(p.status)}">${esc(K.STATUS[p.status]||p.status)}</span></td><td>${esc(p.town||'—')}</td><td>${p.price_fcfa?K.fcfa(p.price_fcfa):'On request'}</td><td>${p.featured?'Yes':''}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">No properties yet. Click “Add property”.</div>');
+ $('#addp').onclick=()=>editProperty({kind:'rent',status:'available',published:true,featured:false,image_label:'Photo',gallery:[],features:[],sort_order:100});
+ main.querySelectorAll('tr.row').forEach(tr=>tr.onclick=()=>editProperty(rows.find(r=>String(r.id)===tr.dataset.id)));
+}
+function opt(list,v){return Object.entries(list).map(([k,t])=>`<option value="${k}"${k===v?' selected':''}>${t}</option>`).join('')}
+function drawer(html){const d=document.createElement('div');d.className='drawer';d.innerHTML=`<div class="panel">${html}</div>`;d.onclick=e=>{if(e.target===d&&confirm('Close without saving?'))d.remove()};document.body.appendChild(d);return d}
+function editProperty(p0){
+ const p=JSON.parse(JSON.stringify(p0));p.gallery=Array.isArray(p.gallery)?p.gallery:[];
+ const d=drawer(`<h3>${p.id?'Edit property':'New property'}</h3>
+ <form class="grid" id="pf" novalidate>
+  <div class="full"><label>Title *</label><input name="title" required value="${esc(p.title||'')}" placeholder="e.g. Project 03 or Two-bedroom flat, Molyko"></div>
+  <div><label>Type</label><select name="kind">${opt(K.LABEL,p.kind)}</select></div>
+  <div><label>Status</label><select name="status">${opt(K.STATUS,p.status)}</select></div>
+  <div><label>Town</label><input name="town" value="${esc(p.town||'')}" placeholder="e.g. Buea"></div>
+  <div><label>Quarter</label><input name="quarter" value="${esc(p.quarter||'')}" placeholder="e.g. Molyko"></div>
+  <div><label>Units</label><input name="unit_types" value="${esc(p.unit_types||'')}" placeholder="e.g. F1 · F2"></div>
+  <div><label>Bedrooms</label><input name="bedrooms" value="${esc(p.bedrooms||'')}" placeholder="e.g. 1–2"></div>
+  <div><label>Price (FCFA)</label><input name="price_fcfa" inputmode="numeric" value="${p.price_fcfa??''}" placeholder="Leave empty for “Price on request”"></div>
+  <div><label>Price note</label><input name="price_note" value="${esc(p.price_note||'')}" placeholder="e.g. per month"></div>
+  <div class="full"><label>One-line summary (shown on cards)</label><input name="summary" maxlength="160" value="${esc(p.summary||'')}"></div>
+  <div class="full"><label>Full description</label><textarea name="description" rows="6">${esc(p.description||'')}</textarea><div class="hint">Leave a blank line between paragraphs.</div></div>
+  <div class="full"><label>Features</label><input name="features" value="${esc((p.features||[]).join(', '))}" placeholder="e.g. Parking, Water tank, Security"><div class="hint">Separate with commas.</div></div>
+  <div class="full"><label>Photos</label><div class="gal" id="gal"></div><div class="hint">The first photo is the cover. Use ↑ to make a photo the cover. Photos are shrunk automatically before upload.</div></div>
+  <div><label>What the photos are</label><select name="image_label">${['Photo',"Artist's impression",'Design visual'].map(v=>`<option${v===p.image_label?' selected':''}>${v}</option>`).join('')}</select><div class="hint">Use “Artist's impression” or “Design visual” for renders and AI images.</div></div>
+  <div><label>Order</label><input name="sort_order" inputmode="numeric" value="${p.sort_order??100}"><div class="hint">Smaller numbers show first.</div></div>
+  <div class="full"><label class="check"><input type="checkbox" name="featured"${p.featured?' checked':''}> Show on the home page</label>
+   <label class="check" style="margin-top:8px"><input type="checkbox" name="published"${p.published!==false?' checked':''}> Visible on the website</label></div>
+  <div class="full"><label>Web address</label><input name="slug" value="${esc(p.slug||'')}" placeholder="made from the title"><div class="hint">property.html?p=<b id="slugv">${esc(p.slug||'')}</b> · change only if you must.</div></div>
+  <p class="err hidden full" id="perr"></p>
+  <div class="actions full"><button class="btn solid" type="submit">Save</button><button class="btn" type="button" id="pc">Cancel</button>${p.id?'<button class="btn red" type="button" id="pdel" style="margin-left:auto">Delete</button>':''}${p.slug?`<a class="btn" target="_blank" href="../property.html?p=${encodeURIComponent(p.slug)}">View ↗</a>`:''}</div>
+ </form>`);
+ const f=d.querySelector('#pf'),gal=d.querySelector('#gal');
+ f.title.oninput=()=>{if(!p.id&&!f.slug.dataset.touched){f.slug.value=K.slugify(f.title.value);d.querySelector('#slugv').textContent=f.slug.value}};
+ f.slug.oninput=()=>{f.slug.dataset.touched=1;d.querySelector('#slugv').textContent=f.slug.value};
+ function drawGal(){
+  gal.innerHTML=p.gallery.map((g,i)=>`<div class="it${i===0?' cover':''}"><img src="${esc(K.url(g.url))}" alt="">${i===0?'<span class="cv">Cover</span>':''}<div class="tools">${i?`<button type="button" data-up="${i}" title="Make cover">↑</button>`:''}<button type="button" data-del="${i}" title="Remove">✕</button></div><input data-cap="${i}" value="${esc(g.caption||'')}" placeholder="Caption"></div>`).join('')
+   +`<label class="up"><input type="file" accept="image/*" multiple hidden id="upf"><span>+ Add photos<br><small>JPG or PNG</small></span></label>`;
+  gal.querySelector('#upf').onchange=async e=>{const files=[...e.target.files];const lab=gal.querySelector('.up span');
+   for(const [n,file] of files.entries()){lab.textContent=`Uploading ${n+1} of ${files.length}…`;try{const url=await A.upload(file,'properties');p.gallery.push({url,caption:''})}catch(err){toast('Upload failed: '+err.message,5000)}}
+   drawGal()};
+  gal.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{p.gallery.splice(+b.dataset.del,1);drawGal()});
+  gal.querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>{const [x]=p.gallery.splice(+b.dataset.up,1);p.gallery.unshift(x);drawGal()});
+  gal.querySelectorAll('[data-cap]').forEach(i=>i.oninput=()=>p.gallery[+i.dataset.cap].caption=i.value);
+ }
+ drawGal();
+ d.querySelector('#pc').onclick=()=>d.remove();
+ if(p.id)d.querySelector('#pdel').onclick=async()=>{if(!confirm(`Delete “${p.title}” from the website? This cannot be undone. (To hide it for now, untick “Visible on the website” instead.)`))return;
+  try{await A.remove('properties',p.id);d.remove();toast('Deleted');properties()}catch(err){toast(err.message,5000)}};
+ f.onsubmit=async e=>{e.preventDefault();const er=d.querySelector('#perr');er.classList.add('hidden');
+  const v=n=>f[n].value.trim();
+  if(!v('title')){er.textContent='Please give the property a title.';er.classList.remove('hidden');return}
+  const price=v('price_fcfa').replace(/[^\d]/g,'');
+  const row={id:p.id,title:v('title'),kind:f.kind.value,status:f.status.value,town:v('town')||null,quarter:v('quarter')||null,unit_types:v('unit_types')||null,bedrooms:v('bedrooms')||null,
+   price_fcfa:price?Number(price):null,price_note:v('price_note')||null,summary:v('summary')||null,description:v('description')||null,
+   features:v('features')?v('features').split(',').map(x=>x.trim()).filter(Boolean):[],gallery:p.gallery,cover_url:p.gallery[0]?.url||null,
+   image_label:f.image_label.value,sort_order:Number(v('sort_order'))||100,featured:f.featured.checked,published:f.published.checked,slug:K.slugify(v('slug')||v('title'))};
+  if(!row.slug){er.textContent='The web address is empty.';er.classList.remove('hidden');return}
+  const b=f.querySelector('[type=submit]');b.disabled=true;b.textContent='Saving…';
+  try{await A.save('properties',row);d.remove();toast('Saved. It is now on the website.');properties()}
+  catch(err){er.textContent=/duplicate|unique/i.test(err.message)?'Another property already uses this web address. Change the title or web address.':err.message;er.classList.remove('hidden');b.disabled=false;b.textContent='Save'}};
+}
+
+/* ---------- inbox (enquiries + appointments) ---------- */
+const ES={new:'New',contacted:'Contacted',in_progress:'In progress',closed:'Closed'},AS={new:'New',confirmed:'Confirmed',done:'Done',cancelled:'Cancelled'};
+async function inbox(t){
+ const rows=await load(t,true),isE=t==='enquiries',S=isE?ES:AS;
+ const forms=[...new Set(rows.map(r=>r.form).filter(Boolean))];
+ main.innerHTML=head(isE?'Enquiries':'Appointments',isE?'Everything sent through the 5 forms on the website.':'Visit and call requests from “Book a visit”.',`<button class="btn" id="csv">Download CSV</button>`)+
+ `<div class="bar"><input id="q" placeholder="Search name or phone"><select id="fs"><option value="">All statuses</option>${opt(S,'')}</select>${isE?`<select id="ff"><option value="">All forms</option>${forms.map(f=>`<option>${esc(f)}</option>`).join('')}</select>`:''}</div><div id="list"></div>`;
+ const draw=()=>{const q=$('#q').value.toLowerCase(),fs=$('#fs').value,ff=isE?$('#ff').value:'';
+  const list=rows.filter(r=>(!fs||r.status===fs)&&(!ff||r.form===ff)&&(!q||[r.name,r.phone,r.email,r.ref].join(' ').toLowerCase().includes(q)));
+  $('#list').innerHTML=list.length?`<table class="resp"><thead><tr><th>Received</th><th>Name</th><th>Phone</th><th>${isE?'Form':'Service'}</th>${isE?'':'<th>Preferred</th>'}<th>Status</th></tr></thead><tbody>${list.map(r=>`<tr class="row" data-id="${esc(r.id)}"><td>${when(r.created_at)}</td><td><b>${esc(r.name||'—')}</b>${r.ref?`<br><small>${esc(r.ref)}</small>`:''}</td><td>${esc(r.phone||'')}</td><td>${esc(isE?r.form:r.service||'')}</td>${isE?'':`<td>${day(r.preferred_date)} ${esc(r.preferred_time||'')}</td>`}<td><span class="pill ${esc(r.status)}">${esc(S[r.status]||r.status)}</span></td></tr>`).join('')}</tbody></table>`:'<div class="empty">Nothing here yet.</div>';
+  $('#list').querySelectorAll('tr.row').forEach(tr=>tr.onclick=()=>openItem(t,rows.find(r=>String(r.id)===tr.dataset.id)))};
+ ['#q','#fs','#ff'].forEach(s=>{const el=$(s);if(el)el.oninput=draw});draw();
+ $('#csv').onclick=()=>csv(t+'.csv',rows.map(r=>{const o={received:r.created_at,status:r.status,name:r.name,phone:r.phone,email:r.email};if(isE){o.form=r.form;o.reference=r.ref;Object.assign(o,r.fields||{})}else{Object.assign(o,{service:r.service,preferred_date:r.preferred_date,preferred_time:r.preferred_time,message:r.message,property:r.property_slug})}o.notes=r.notes;return o}));
+}
+const enquiries=()=>inbox('enquiries'),appointments=()=>inbox('appointments');
+function openItem(t,r){
+ const isE=t==='enquiries',S=isE?ES:AS;
+ const pairs=isE?Object.entries(r.fields||{}):[['Service',r.service],['Preferred day',day(r.preferred_date)],['Preferred time',r.preferred_time],['Property',r.property_slug],['Message',r.message]];
+ const d=drawer(`<h3>${esc(r.name||'No name')}</h3><p class="sub">${esc(isE?r.form:'Appointment')} · received ${when(r.created_at)}${r.ref?' · ref '+esc(r.ref):''}</p>
+  <div class="bar">${telLink(r.phone)?`<a class="btn sm dark" href="tel:${esc((r.phone||'').replace(/[^\d+]/g,''))}">Call ${esc(r.phone)}</a>`:''}${r.phone?waLink(r.phone,`Hello ${(r.name||'').split(' ')[0]}, this is Kingz Mind about your ${isE?r.form.toLowerCase():'appointment request'}.`).replace('<a ','<a class="btn sm solid" '):''}${r.email?`<a class="btn sm" href="mailto:${esc(r.email)}">Email</a>`:''}</div>
+  <div class="kv">${[['Phone',r.phone],['Email',r.email],...pairs].filter(([,v])=>v!==null&&v!==undefined&&v!=='').map(([k,v])=>`<div>${esc(k)}</div><div>${esc(v)}</div>`).join('')}</div>
+  <div class="grid" style="margin-top:22px"><div><label>Status</label><select id="st">${opt(S,r.status)}</select></div><div></div>
+   <div class="full"><label>Private notes</label><textarea id="nt" rows="4" placeholder="e.g. Called on Monday, viewing Saturday 10am">${esc(r.notes||'')}</textarea></div></div>
+  <div class="actions"><button class="btn solid" id="sv">Save</button><button class="btn" id="cl">Close</button><button class="btn red" id="dl" style="margin-left:auto">Delete</button></div>`);
+ d.querySelector('#cl').onclick=()=>d.remove();
+ d.querySelector('#sv').onclick=async()=>{try{await A.save(t,{id:r.id,status:d.querySelector('#st').value,notes:d.querySelector('#nt').value||null});d.remove();toast('Saved');go(t)}catch(e){toast(e.message,5000)}};
+ d.querySelector('#dl').onclick=async()=>{if(!confirm('Delete this request for good? This cannot be undone.'))return;try{await A.remove(t,r.id);d.remove();toast('Deleted');go(t)}catch(e){toast(e.message,5000)}};
+}
+
+/* ---------- newsletter ---------- */
+async function subscribers(){
+ const rows=await load('subscribers',true);
+ main.innerHTML=head('Newsletter',`${rows.length} people asked for news.`,'<button class="btn" id="csv">Download CSV</button> <button class="btn" id="cp">Copy all emails</button>')+
+  (rows.length?`<table><thead><tr><th>Email</th><th>Joined</th><th></th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.email)}</td><td>${day(r.created_at)}</td><td style="text-align:right"><button class="btn sm red" data-id="${esc(r.id)}">Remove</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty">No sign-ups yet.</div>');
+ $('#csv').onclick=()=>csv('newsletter.csv',rows.map(r=>({email:r.email,joined:r.created_at})));
+ $('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(rows.map(r=>r.email).join(', '));toast('Emails copied')}catch(e){toast('Could not copy')}};
+ main.querySelectorAll('[data-id]').forEach(b=>b.onclick=async()=>{if(!confirm('Remove this email from the list?'))return;await A.remove('subscribers',b.dataset.id);subscribers()});
+}
+
+/* ---------- news ---------- */
+async function news(){
+ const rows=await load('news',true);
+ main.innerHTML=head('News','Stories about new buildings, handovers and community work.','<button class="btn solid" id="addn">+ New story</button>')+
+ (rows.length?`<table class="resp"><thead><tr><th></th><th>Title</th><th>Date</th><th>Status</th></tr></thead><tbody>${rows.map(n=>`<tr class="row" data-id="${esc(n.id)}"><td>${n.cover_url?`<img class="thumb" src="${esc(K.url(n.cover_url))}" alt="">`:''}</td><td><b>${esc(n.title)}</b></td><td>${day(n.published_at)}</td><td>${n.published?'<span class="pill available">Published</span>':'<span class="pill">Draft</span>'}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">No stories yet.</div>');
+ $('#addn').onclick=()=>editNews({published:false,published_at:new Date().toISOString().slice(0,10)});
+ main.querySelectorAll('tr.row').forEach(tr=>tr.onclick=()=>editNews(rows.find(r=>String(r.id)===tr.dataset.id)));
+}
+function editNews(n){
+ let cover=n.cover_url||'';
+ const d=drawer(`<h3>${n.id?'Edit story':'New story'}</h3><form class="grid" id="nf" novalidate>
+  <div class="full"><label>Title *</label><input name="title" required value="${esc(n.title||'')}"></div>
+  <div><label>Date</label><input type="date" name="published_at" value="${esc(n.published_at||'')}"></div>
+  <div><label>Cover photo</label><label class="up" style="aspect-ratio:auto;height:44px;flex-direction:row" id="nup"><input type="file" accept="image/*" hidden id="nfile"><span>${cover?'Change photo':'+ Add photo'}</span></label></div>
+  <div class="full" id="nprev">${cover?`<img src="${esc(K.url(cover))}" style="max-height:200px">`:''}</div>
+  <div class="full"><label>Short summary</label><input name="summary" maxlength="200" value="${esc(n.summary||'')}"></div>
+  <div class="full"><label>Story</label><textarea name="body" rows="12">${esc(n.body||'')}</textarea><div class="hint">Leave a blank line between paragraphs.</div></div>
+  <div class="full"><label class="check"><input type="checkbox" name="published"${n.published?' checked':''}> Published (visible on the website)</label></div>
+  <p class="err hidden full" id="nerr"></p>
+  <div class="actions full"><button class="btn solid" type="submit">Save</button><button class="btn" type="button" id="nc">Cancel</button>${n.id?'<button class="btn red" type="button" id="ndel" style="margin-left:auto">Delete</button>':''}</div></form>`);
+ const f=d.querySelector('#nf');
+ d.querySelector('#nfile').onchange=async e=>{const s=d.querySelector('#nup span');s.textContent='Uploading…';try{cover=await A.upload(e.target.files[0],'news');d.querySelector('#nprev').innerHTML=`<img src="${esc(K.url(cover))}" style="max-height:200px">`;s.textContent='Change photo'}catch(err){s.textContent='Upload failed';toast(err.message,5000)}};
+ d.querySelector('#nc').onclick=()=>d.remove();
+ if(n.id)d.querySelector('#ndel').onclick=async()=>{if(!confirm('Delete this story for good?'))return;await A.remove('news',n.id);d.remove();toast('Deleted');news()};
+ f.onsubmit=async e=>{e.preventDefault();const t=f.title.value.trim(),er=d.querySelector('#nerr');if(!t){er.textContent='Please add a title.';er.classList.remove('hidden');return}
+  try{await A.save('news',{id:n.id,title:t,slug:n.slug||K.slugify(t)+'-'+Date.now().toString(36).slice(-4),summary:f.summary.value.trim()||null,body:f.body.value.trim()||null,cover_url:cover||null,published:f.published.checked,published_at:f.published_at.value||null});d.remove();toast('Saved');news()}
+  catch(err){er.textContent=err.message;er.classList.remove('hidden')}};
+}
+
+/* ---------- CSV ---------- */
+function csv(name,rows){if(!rows.length)return toast('Nothing to download');const keys=[...new Set(rows.flatMap(Object.keys))];
+ const q=v=>{v=v==null?'':String(v);return /[",\n;]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+ const blob=new Blob(['﻿'+[keys.join(','),...rows.map(r=>keys.map(k=>q(r[k])).join(','))].join('\n')],{type:'text/csv;charset=utf-8'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+
+boot();
+</script>
+</body></html>

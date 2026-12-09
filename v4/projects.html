@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Projects · Kingz Mind Construction</title>
+<meta name="description" content="Buildings by Kingz Mind Construction across Cameroon.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=4.3">
+</head>
+<body data-page="projects">
+<main>
+<section class="phero">
+ <div class="bgimg"><img src="img/concept-apartment.jpg" alt="Apartment block at dusk, design visual" style="object-position:center 45%"></div>
+ <span class="label">Design visual</span>
+ <div class="in"><p class="cap-s">Projects</p><h1>Every building tells our story</h1><p>Homes we have built, are building, and now rent or manage.</p></div>
+</section>
+<section class="sec"><div class="wrap">
+ <p class="cap-s fade">What we can build for you</p><h2 class="fade">Design concepts</h2>
+ <p class="lead fade" style="max-width:680px">Apartment blocks and family homes we can design and build on your land. These are design visuals, not finished buildings.</p>
+ <div class="concepts fade">
+  <figure><img src="img/concept-apartment.jpg" alt="Four-storey apartment block with palms at dusk" loading="lazy"><figcaption><b>Apartment block</b><span>Flats for rent or sale · Design visual</span></figcaption></figure>
+  <figure><img src="img/concept-duplex.jpg" alt="Modern family duplex at golden hour" loading="lazy"><figcaption><b>Family duplex</b><span>A home on your own plot · Design visual</span></figcaption></figure>
+ </div>
+ <div class="fade" style="margin-top:28px"><a class="btn dark" href="construction/">Get a building quote</a></div>
+</div></section>
+<section class="sec soft"><div class="wrap">
+ <p class="cap-s">Our buildings</p><h2>Built and building</h2>
+ <div class="filters" id="fb"></div>
+ <div class="pgrid" id="grid"></div>
+</div></section>
+</main>
+<script src="assets/config.js?v=4.2"></script><script src="assets/demo-data.js?v=4.2"></script><script src="assets/data.js?v=4.2"></script><script src="assets/site.js?v=4.2"></script>
+<script src="assets/listing.js?v=4.2"></script>
+<script>KMlisting({box:document.getElementById('grid'),filterBar:document.getElementById('fb'),
+ filters:[['','All'],['available','Available'],['under_construction','Under construction'],['completed','Completed'],['let','Let'],['sold','Sold']],
+ filterKey:'status',empty:'No buildings in this group yet.'});</script>
+</body></html>

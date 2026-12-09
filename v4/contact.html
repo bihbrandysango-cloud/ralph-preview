@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Contact · Kingz Mind Construction</title>
+<meta name="description" content="Contact Kingz Mind Construction: book a visit, send an enquiry or message us on WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=4.2">
+</head>
+<body data-page="contact">
+<main>
+<section class="phero" style="height:56vh">
+ <div class="bgimg"><img src="img/duplex.jpg" alt="Family home at sunset, design visual"></div>
+ <div class="in"><p class="cap-s">Contact</p><h1>Tell us what you need</h1><p>We reply within 24 hours, by phone, WhatsApp or email.</p></div>
+ <span class="label">Design visual</span>
+</section>
+<section class="sec"><div class="wrap cgrid">
+ <div class="fade"><p class="cap-s">Schedule an appointment</p><h2>Book a visit or a call</h2>
+  <p class="lead">Pick a service and a day that suits you. We confirm by phone or WhatsApp.</p>
+  <button class="btn solid" data-book style="margin-top:10px">Book a visit</button>
+  <div class="info" style="margin-top:40px" id="info"></div></div>
+ <div class="fade"><p class="cap-s">Or choose a form</p><h2>Send a detailed request</h2>
+  <div class="forms" style="flex-direction:column;max-width:none;text-align:left">
+   <a href="land/"><b>Land</b>Buy or sell a plot</a><a href="construction/"><b>Construction</b>Get a building quote</a><a href="apply/"><b>Rentals</b>Apply to rent a flat</a><a href="owners/"><b>Property management</b>Hand over your property</a><a href="renovation/"><b>Renovation</b>Request a repair</a></div></div>
+</div></section>
+</main>
+<script src="assets/config.js?v=4.2"></script><script src="assets/demo-data.js?v=4.2"></script><script src="assets/data.js?v=4.2"></script><script src="assets/site.js?v=4.2"></script>
+<script>
+const C=KM.C;document.getElementById('info').innerHTML=[['Office',C.OFFICE],['Phone',C.PHONE&&`<a href="tel:${C.PHONE.replace(/\s/g,'')}">${KM.esc(C.PHONE)}</a>`],['Email',C.EMAIL&&`<a href="mailto:${KM.esc(C.EMAIL)}">${KM.esc(C.EMAIL)}</a>`],['WhatsApp',`<a href="${KM.wa('Hello Kingz Mind')}" target="_blank" rel="noopener">Chat with us</a>`]]
+ .filter(x=>x[1]).map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join('');
+</script>
+</body></html>
