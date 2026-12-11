@@ -141,7 +141,7 @@ drop policy if exists "admins manage appointments" on public.appointments;
 create policy "admins manage appointments" on public.appointments for all using (public.is_admin()) with check (public.is_admin());
 
 drop policy if exists "anyone subscribes" on public.subscribers;
-create policy "anyone subscribes" on public.subscribers for insert with check (true);
+create policy "anyone subscribes" on public.subscribers for insert with check (length(email) between 5 and 200 and email like '%_@_%._%');
 drop policy if exists "admins manage subscribers" on public.subscribers;
 create policy "admins manage subscribers" on public.subscribers for all using (public.is_admin()) with check (public.is_admin());
 
@@ -149,7 +149,15 @@ create policy "admins manage subscribers" on public.subscribers for all using (p
 alter table public.enquiries    drop constraint if exists enquiries_size;
 alter table public.enquiries    add  constraint enquiries_size check (pg_column_size(fields) < 20000);
 alter table public.appointments drop constraint if exists appointments_size;
-alter table public.appointments add  constraint appointments_size check (length(coalesce(message,'')) < 3000);
+alter table public.appointments add  constraint appointments_size check (length(coalesce(message,'')) < 3000 and length(name) < 150 and length(phone) < 40);
+
+-- explicit table access for the website (Row Level Security above still decides which rows)
+grant usage on schema public to anon, authenticated;
+grant select on public.properties, public.news to anon, authenticated;
+grant insert on public.enquiries, public.appointments, public.subscribers to anon, authenticated;
+grant select, insert, update, delete on public.properties, public.news, public.enquiries, public.appointments, public.subscribers to authenticated;
+grant select on public.admins to authenticated;
+grant execute on function public.is_admin() to anon, authenticated;
 
 -- ============================================================
 -- PHOTO STORAGE: bucket "media" — public to view, admins to upload
@@ -158,8 +166,10 @@ insert into storage.buckets (id, name, public)
 values ('media','media', true)
 on conflict (id) do update set public = true;
 
+-- a public bucket already serves each photo by its link; no "select" policy, so nobody can list every file
 drop policy if exists "public views media" on storage.objects;
-create policy "public views media" on storage.objects for select using (bucket_id = 'media');
+drop policy if exists "admins list media" on storage.objects;
+create policy "admins list media" on storage.objects for select using (bucket_id = 'media' and public.is_admin());
 drop policy if exists "admins upload media" on storage.objects;
 create policy "admins upload media" on storage.objects for insert with check (bucket_id = 'media' and public.is_admin());
 drop policy if exists "admins change media" on storage.objects;
