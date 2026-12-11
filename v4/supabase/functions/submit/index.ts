@@ -19,9 +19,10 @@ import { createClient } from "npm:@supabase/supabase-js@2.120.0";
 
 const env = (k: string) => Deno.env.get(k) ?? "";
 function serverKey() {
-  if (env("SUPABASE_SERVICE_ROLE_KEY")) return env("SUPABASE_SERVICE_ROLE_KEY");
-  const raw = env("SUPABASE_SECRET_KEYS");           // newer projects: {"default":"sb_secret_..."}
-  try { const o = JSON.parse(raw); return o.default ?? Object.values(o)[0]; } catch { return raw; }
+  // prefer the new secret key (sb_secret_...); fall back to the legacy service_role key
+  const raw = env("SUPABASE_SECRET_KEYS");           // {"default":"sb_secret_..."}
+  if (raw) { try { const o = JSON.parse(raw); const k = o.default ?? Object.values(o)[0]; if (k) return String(k); } catch { return raw; } }
+  return env("SUPABASE_SERVICE_ROLE_KEY");
 }
 const db = createClient(env("SUPABASE_URL"), serverKey(), { auth: { persistSession: false } });
 
@@ -77,7 +78,7 @@ Deno.serve(async (req) => {
     const email = str(row.email, 200)?.toLowerCase() ?? "";
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return reply(origin, { ok: false, error: "Please enter a valid email." }, 400);
     const { error } = await db.from("subscribers").insert({ email });
-    if (error && !/duplicate|unique/i.test(error.message)) return reply(origin, { ok: false, error: "Could not save. Please try again." }, 500);
+    if (error && !/duplicate|unique/i.test(error.message)) { console.error("save failed", table, error.message); } if (error && !/duplicate|unique/i.test(error.message)) return reply(origin, { ok: false, error: "Could not save. Please try again." }, 500);
     return reply(origin, { ok: true });                       // no email alert for newsletter sign-ups
   }
 
@@ -90,7 +91,7 @@ Deno.serve(async (req) => {
     if (!saved.name || !saved.phone) return reply(origin, { ok: false, error: "Name and phone are needed." }, 400);
     if (saved.preferred_date && !/^\d{4}-\d{2}-\d{2}$/.test(String(saved.preferred_date))) saved.preferred_date = null;
     const { error } = await db.from("appointments").insert(saved);
-    if (error) return reply(origin, { ok: false, error: "Could not save. Please try again." }, 500);
+    if (error) { console.error("save failed", table, error.message); return reply(origin, { ok: false, error: "Could not save. Please try again." }, 500); }
   } else {
     // enquiries from the 5 service forms
     const fields: Record<string, string> = {};
@@ -118,7 +119,7 @@ Deno.serve(async (req) => {
       fields, files: stored,
     };
     const { error } = await db.from("enquiries").insert(saved);
-    if (error) return reply(origin, { ok: false, error: "Could not save. Please try again." }, 500);
+    if (error) { console.error("save failed", table, error.message); return reply(origin, { ok: false, error: "Could not save. Please try again." }, 500); }
   }
 
   // email copy (never blocks the visitor if it fails)
