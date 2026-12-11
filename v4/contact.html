@@ -26,7 +26,7 @@
    <a href="land/"><b>Land</b>Buy or sell a plot</a><a href="construction/"><b>Construction</b>Get a building quote</a><a href="apply/"><b>Rentals</b>Apply to rent a flat</a><a href="owners/"><b>Property management</b>Hand over your property</a><a href="renovation/"><b>Renovation</b>Request a repair</a></div></div>
 </div></section>
 </main>
-<script src="assets/config.js?v=4.3"></script><script src="assets/demo-data.js?v=4.3"></script><script src="assets/data.js?v=4.3"></script><script src="assets/site.js?v=4.3"></script>
+<script src="assets/config.js?v=4.5"></script><script src="assets/demo-data.js?v=4.5"></script><script src="assets/data.js?v=4.5"></script><script src="assets/site.js?v=4.5"></script>
 <script>
 const C=KM.C;document.getElementById('info').innerHTML=[['Office',C.OFFICE],['Phone',C.PHONE&&`<a href="tel:${C.PHONE.replace(/\s/g,'')}">${KM.esc(C.PHONE)}</a>`],['Email',C.EMAIL&&`<a href="mailto:${KM.esc(C.EMAIL)}">${KM.esc(C.EMAIL)}</a>`],['WhatsApp',`<a href="${KM.wa('Hello Kingz Mind')}" target="_blank" rel="noopener">Chat with us</a>`]]
  .filter(x=>x[1]).map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join('');

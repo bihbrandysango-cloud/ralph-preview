@@ -208,7 +208,7 @@ document.querySelectorAll('[data-chips]').forEach(g=>g.addEventListener('click',
   const gn=document.getElementById('gneed');if(gn)gn.textContent=(v==='stu'||v==='none')?'required for you':'optional';}
  g.classList.remove('bad');save();}));
 // uploads (demo)
-const ENDPOINT='https://script.google.com/macros/s/AKfycbxP1e4l8LcJSP0PQjdhZDRwPYhTjEpP_qO4qj_M1OfELATID9eFB4Jd9A2q6igybr55Wg/exec';const WA_NUMBER='237653527661';
+const ENDPOINT='https://script.google.com/macros/s/AKfycbxP1e4l8LcJSP0PQjdhZDRwPYhTjEpP_qO4qj_M1OfELATID9eFB4Jd9A2q6igybr55Wg/exec';const WA_NUMBER_FALLBACK='237653527661';
 const FILES={};
 async function shrink(file){if(!file.type.startsWith('image/'))return file;const img=await createImageBitmap(file);const k=Math.min(1,1600/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.82));return new File([b],file.name.replace(/\.[^.]+$/,'')+'.jpg',{type:'image/jpeg'})}
 const b64=f=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result.split(',')[1]);fr.readAsDataURL(f)});
@@ -231,9 +231,9 @@ function valid(){let ok=true;P[i].querySelectorAll('[required]').forEach(el=>{co
  document.getElementById('err').classList.toggle('on',!ok);return ok}
 document.getElementById('next').onclick=async()=>{if(!valid())return;
  if(i===N-1){const b=document.getElementById('next');b.disabled=true;b.textContent='Sending… please wait';
-  try{const payload=await collect();let j,dbOnly=false;try{const r=await fetch(ENDPOINT,{method:'POST',body:JSON.stringify(payload)});j=await r.json();if(!j.ok)throw new Error(j.error||'failed')}catch(se){if(KM.DEMO)throw se;dbOnly=true;j={ok:true,ref:'KM-'+Date.now().toString(36).toUpperCase()}}const fs=payload.fields;try{await KM.send('enquiries',{form:fs.Form,ref:j.ref,name:fs['Full name']||null,phone:fs['Phone number']||null,email:fs['Email']||null,fields:fs})}catch(de){if(dbOnly)throw de;console.warn('Database copy failed',de)}
+  try{const payload=await collect();const fs=payload.fields;let j;if(KM.DEMO){const r=await fetch(ENDPOINT,{method:'POST',body:JSON.stringify(payload)});j=await r.json();if(!j.ok)throw new Error(j.error||'failed')}else{j=await KM.send('enquiries',{form:fs.Form,name:fs['Full name']||null,phone:fs['Phone number']||null,email:fs['Email']||null,fields:fs},payload.files||[])}
    document.getElementById('ref').textContent=j.ref;const nm=payload.fields['Full name']||'';document.getElementById('wphone').textContent=payload.fields['Phone number']||'your phone';
-   document.getElementById('wabtn').href='https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent('Hello Kingz Mind, I just sent a rental application. My reference is '+j.ref+'. Name: '+nm+'.');
+   document.getElementById('wabtn').href='https://wa.me/'+(((window.KM_CONFIG||{}).WHATSAPP)||WA_NUMBER_FALLBACK)+'?text='+encodeURIComponent('Hello Kingz Mind, I just sent a rental application. My reference is '+j.ref+'. Name: '+nm+'.');
    try{localStorage.removeItem('km-app')}catch(e){}}
   catch(e){b.disabled=false;b.textContent='Submit application';const er=document.getElementById('err');er.textContent='Sorry, it did not send. Check your internet and try again, or send us a WhatsApp message.';er.classList.add('on');return}}
  i++;show()};
@@ -243,5 +243,5 @@ let t;function save(){clearTimeout(t);t=setTimeout(()=>{try{const d={};new FormD
 document.getElementById('f').addEventListener('input',e=>{e.target.classList.remove('bad');save()});
 try{const d=JSON.parse(localStorage.getItem('km-app')||'{}');Object.entries(d).forEach(([k,v])=>{const el=document.querySelector(`[name="${k}"]`);if(el&&el.type!=='checkbox')el.value=v})}catch(e){}
 show();
-</script><script src="../assets/config.js?v=4.2"></script><script src="../assets/data.js?v=4.2"></script>
+</script><script src="../assets/config.js?v=4.5"></script><script src="../assets/data.js?v=4.5"></script>
 </body></html>

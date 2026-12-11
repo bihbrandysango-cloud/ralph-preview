@@ -123,7 +123,7 @@ tr.row{cursor:pointer}tr.row:hover td{background:#FFFBF3}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="../assets/config.js?v=4.2"></script><script src="../assets/demo-data.js?v=4.2"></script><script src="../assets/data.js?v=4.2"></script>
+<script src="../assets/config.js?v=4.5"></script><script src="../assets/demo-data.js?v=4.5"></script><script src="../assets/data.js?v=4.5"></script>
 <script>
 const K=KM,A=KM.admin,$=s=>document.querySelector(s),esc=K.esc;
 const main=$('#main');let tab='home';const cache={};
@@ -262,12 +262,14 @@ function openItem(t,r){
  const d=drawer(`<h3>${esc(r.name||'No name')}</h3><p class="sub">${esc(isE?r.form:'Appointment')} · received ${when(r.created_at)}${r.ref?' · ref '+esc(r.ref):''}</p>
   <div class="bar">${telLink(r.phone)?`<a class="btn sm dark" href="tel:${esc((r.phone||'').replace(/[^\d+]/g,''))}">Call ${esc(r.phone)}</a>`:''}${r.phone?waLink(r.phone,`Hello ${(r.name||'').split(' ')[0]}, this is Kingz Mind about your ${isE?r.form.toLowerCase():'appointment request'}.`).replace('<a ','<a class="btn sm solid" '):''}${r.email?`<a class="btn sm" href="mailto:${esc(r.email)}">Email</a>`:''}</div>
   <div class="kv">${[['Phone',r.phone],['Email',r.email],...pairs].filter(([,v])=>v!==null&&v!==undefined&&v!=='').map(([k,v])=>`<div>${esc(k)}</div><div>${esc(v)}</div>`).join('')}</div>
+  ${isE&&(r.files||[]).length?`<div style="margin-top:18px"><label>Files sent (private, links last 5 minutes)</label><div class="bar">${r.files.map((f,i)=>`<button class="btn sm" data-file="${i}">${esc(f.label)}: ${esc(f.name)}</button>`).join('')}</div></div>`:''}
   <div class="grid" style="margin-top:22px"><div><label>Status</label><select id="st">${opt(S,r.status)}</select></div><div></div>
    <div class="full"><label>Private notes</label><textarea id="nt" rows="4" placeholder="e.g. Called on Monday, viewing Saturday 10am">${esc(r.notes||'')}</textarea></div></div>
   <div class="actions"><button class="btn solid" id="sv">Save</button><button class="btn" id="cl">Close</button><button class="btn red" id="dl" style="margin-left:auto">Delete</button></div>`);
  d.querySelector('#cl').onclick=()=>d.remove();
+ d.querySelectorAll('[data-file]').forEach(b=>b.onclick=async()=>{const w=window.open('','_blank');try{const u=await A.fileLink(r.files[+b.dataset.file].path);if(w)w.location=u;else location.href=u}catch(e){if(w)w.close();toast(e.message,5000)}});
  d.querySelector('#sv').onclick=async()=>{try{await A.save(t,{id:r.id,status:d.querySelector('#st').value,notes:d.querySelector('#nt').value||null});d.remove();toast('Saved');go(t)}catch(e){toast(e.message,5000)}};
- d.querySelector('#dl').onclick=async()=>{if(!confirm('Delete this request for good? This cannot be undone.'))return;try{await A.remove(t,r.id);d.remove();toast('Deleted');go(t)}catch(e){toast(e.message,5000)}};
+ d.querySelector('#dl').onclick=async()=>{if(!confirm('Delete this request for good? This cannot be undone.'))return;try{if(isE&&(r.files||[]).length)await A.removeFiles(r.files.map(f=>f.path));await A.remove(t,r.id);d.remove();toast('Deleted');go(t)}catch(e){toast(e.message,5000)}};
 }
 
 /* ---------- newsletter ---------- */

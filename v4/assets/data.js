@@ -84,20 +84,58 @@
     return demoTable("news").find((n) => n.slug === slug) || null;
   }
 
-  // ---------- public sends (insert only) ----------
-  async function send(table, row) {
+  // ---------- spam check (Cloudflare Turnstile) ----------
+  // Most visitors never see it; a small box appears at the bottom only if Cloudflare is unsure.
+  let tsP = null;
+  function tsLoad() {
+    if (tsP) return tsP;
+    tsP = new Promise((res, rej) => {
+      if (window.turnstile) return res();
+      const s = document.createElement("script");
+      s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"; s.async = true;
+      s.onload = () => res(); s.onerror = () => { tsP = null; rej(new Error("The spam check could not load. Check the internet connection and try again.")); };
+      document.head.appendChild(s);
+    });
+    return tsP;
+  }
+  async function spamToken() {
+    if (!C.TURNSTILE_SITE_KEY) return "";
+    await tsLoad();
+    let box = document.getElementById("km-ts");
+    if (!box) { box = document.createElement("div"); box.id = "km-ts"; box.style.cssText = "position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:10000"; document.body.appendChild(box); }
+    return new Promise((res, rej) => {
+      const done = (fn, v) => { try { window.turnstile.remove(id); } catch (e) {} fn(v); };
+      const id = window.turnstile.render(box, {
+        sitekey: C.TURNSTILE_SITE_KEY, appearance: "interaction-only",
+        callback: (t) => done(res, t),
+        "error-callback": () => done(rej, new Error("The spam check failed. Please try again.")),
+        "timeout-callback": () => done(rej, new Error("The spam check timed out. Please try again.")),
+      });
+    });
+  }
+
+  // ---------- public sends ----------
+  // Live: everything goes to the "submit" server function (spam check, save, email copy).
+  // Demo: kept in this browser only.
+  async function send(table, row, files) {
     if (!["enquiries", "appointments", "subscribers"].includes(table)) throw new Error("Not allowed");
-    const sb = await client();
-    if (sb) {
-      const { error } = await sb.from(table).insert(row);
-      if (error && !(table === "subscribers" && /duplicate|unique/i.test(error.message))) throw new Error(error.message);
-      return true;
+    if (!DEMO) {
+      const token = await spamToken();
+      const r = await fetch(C.SUPABASE_URL + "/functions/v1/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", apikey: C.SUPABASE_ANON_KEY },
+        body: JSON.stringify({ table, row, files: files || [], token }),
+      });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.ok) throw new Error(j.error || "It did not send. Please try again.");
+      return j;
     }
     const list = lsGet(table, []);
-    if (table === "subscribers" && list.some((s) => s.email.toLowerCase() === row.email.toLowerCase())) return true;
-    list.unshift({ id: uid(), status: "new", created_at: new Date().toISOString(), ...row });
+    if (table === "subscribers" && list.some((s) => s.email.toLowerCase() === row.email.toLowerCase())) return { ok: true };
+    const ref = "KM-" + Date.now().toString(36).toUpperCase();
+    list.unshift({ id: uid(), status: "new", created_at: new Date().toISOString(), ref, ...row });
     lsSet(table, list);
-    return true;
+    return { ok: true, ref };
   }
 
   // ---------- admin ----------
@@ -154,6 +192,16 @@
       const path = `${folder}/${Date.now()}-${slugify(file.name.replace(/\.[^.]+$/, "")) || "photo"}.jpg`;
       must(await sb.storage.from("media").upload(path, small, { contentType: "image/jpeg", upsert: false }));
       return sb.storage.from("media").getPublicUrl(path).data.publicUrl;
+    },
+    // private files sent with a form (ID photos, repair photos): short-lived links, admins only
+    async fileLink(path) {
+      const sb = await client(); if (!sb) throw new Error("Files are only kept in the live database.");
+      const { data, error } = await sb.storage.from("enquiry-files").createSignedUrl(path, 300);
+      if (error) throw new Error(error.message); return data.signedUrl;
+    },
+    async removeFiles(paths) {
+      const sb = await client(); if (!sb || !paths || !paths.length) return;
+      const { error } = await sb.storage.from("enquiry-files").remove(paths); if (error) throw new Error(error.message);
     },
     resetDemo() { ["properties", "news", "enquiries", "appointments", "subscribers"].forEach((k) => localStorage.removeItem(LS + k)); }
   };

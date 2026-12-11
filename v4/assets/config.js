@@ -5,8 +5,9 @@
    While these are empty the site runs in DEMO MODE: listings come from assets/demo-data.js and
    forms/admin changes are kept only in this browser. */
 window.KM_CONFIG = {
-  SUPABASE_URL: "",          // e.g. "https://abcdefgh.supabase.co"
-  SUPABASE_ANON_KEY: "",     // the long "anon public" key
+  SUPABASE_URL: "https://uqelqcnzziwrxwuortbk.supabase.co",          // e.g. "https://abcdefgh.supabase.co"
+  SUPABASE_ANON_KEY: "sb_publishable_Be4ndyQFO33UInvcp7Y04Q_7bmMNgYN",     // the long "anon public" key
+  TURNSTILE_SITE_KEY: "0x4AAAAAAGqt2-eeD0AwJeZ3", // Cloudflare Turnstile (public site key; the secret key lives only in Supabase)
   SOCIAL: { facebook: "", instagram: "", tiktok: "", linkedin: "", youtube: "" }, // TODO: Ralph's pages (full links)
   WHATSAPP: "237653527661",  // TODO: replace with Ralph's WhatsApp number (country code, no +)
   PHONE: "+237 653 527 661", // TODO: Ralph's phone

@@ -14,7 +14,12 @@ create policy "admins delete enquiry files" on storage.objects for delete using 
 
 -- Part B: run only once the "submit" function works.
 -- Visitors can no longer write to the tables directly; every form must pass the spam check in "submit".
--- drop policy if exists "anyone sends enquiry" on public.enquiries;
--- drop policy if exists "anyone books" on public.appointments;
--- drop policy if exists "anyone subscribes" on public.subscribers;
--- revoke insert on public.enquiries, public.appointments, public.subscribers from anon;
+drop policy if exists "anyone sends enquiry" on public.enquiries;
+drop policy if exists "anyone books" on public.appointments;
+drop policy if exists "anyone subscribes" on public.subscribers;
+revoke insert on public.enquiries, public.appointments, public.subscribers from anon;
+
+-- Part C (added 11 Dec 2026): new Supabase projects do not give the server account table rights by default.
+grant usage on schema public to service_role;
+grant select, insert, update, delete on public.enquiries, public.appointments, public.subscribers, public.properties, public.news, public.admins to service_role;
+grant usage, select on all sequences in schema public to service_role;
