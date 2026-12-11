@@ -5,7 +5,7 @@
 <meta name="description" content="Kingz Mind Construction: land, construction, rentals, property management and renovation across Africa.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=4.3"><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="site.webmanifest"><meta name="theme-color" content="#0C0C0C">
+<link rel="stylesheet" href="assets/site.css?v=4.4"><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="site.webmanifest"><meta name="theme-color" content="#0C0C0C">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Kingz Mind Construction"><meta property="og:title" content="Kingz Mind Construction · Redefining Comfort Living"><meta property="og:description" content="Kingz Mind Construction: land, construction, rentals, property management and renovation across Africa."><meta property="og:image" content="https://ralph-preview.vercel.app/v4/img/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 </head>
 <body data-page="home">
@@ -78,8 +78,11 @@
 
 <!-- 4. EXPLORE: BUILDINGS -->
 <section class="explore" id="buildings"><div class="wrap">
- <div class="ex-head fade"><div><p class="cap-s">Available to rent</p><h2>Some of our properties available now</h2></div><p>These two buildings have F1 and F2 flats free. Ask on WhatsApp for the rent and a viewing.</p></div>
- <div class="cards" id="featured"></div>
+ <div class="ex-head fade"><div><p class="cap-s">Rent with us</p><h2>Rent long term or stay short</h2></div><p>F1 and F2 flats are free now, and our short-stay suites are ready for visitors. Ask on WhatsApp for prices and a viewing.</p></div>
+ <div class="cards two" id="featured">
+  <a class="card fade" href="rentals.html"><img src="img/project01.jpg" alt="Apartment building with F1 and F2 flats for rent"><span class="tag">Available now</span><div class="ct"><h4>Rentals</h4><small>F1 · F2 flats, ready to move into</small></div></a>
+  <a class="card fade" href="#film"><img src="video/property-film-poster.jpg" alt="Short-stay suite interior"><span class="tag">Short stay</span><div class="ct"><h4>Short-stay suites</h4><small>Watch the film</small></div></a>
+ </div>
  <div class="fade" style="margin-top:34px"><a class="btn ghost" href="rentals.html">See all rentals</a> <a class="btn ghost" href="projects.html">All projects</a></div>
 </div></section>
 
@@ -167,13 +170,9 @@ function fitWhole(img){
 document.querySelectorAll('.panel .bg img, .card img').forEach(img=>{img.complete?fitWhole(img):img.addEventListener('load',()=>fitWhole(img))});
 </script>
 <script>
-/* featured buildings from the database (admin: tick "Show on home page") */
-(async()=>{const box=document.getElementById('featured');
- try{const list=await KM.properties({featured:true});
-  box.innerHTML=list.slice(0,5).map(p=>`<a class="card fade" href="property.html?p=${encodeURIComponent(p.slug)}"><img src="${KM.esc(KM.url(p.cover_url))}" alt="${KM.esc(p.title)}"><span class="tag">${KM.esc(KM.STATUS[p.status]||'')}</span><div class="ct"><h4>${KM.esc(p.title)}</h4><small>${KM.esc([p.unit_types,p.town||'town to confirm'].filter(Boolean).join(' · '))}</small></div></a>`).join('')
-   +`<a class="card fade" href="#film"><img src="video/property-film-poster.jpg" alt="Short-stay suites"><span class="tag">Short stay</span><div class="ct"><h4>Short-stay suites</h4><small>Watch the film</small></div></a>`;
- }catch(e){console.error(e);box.innerHTML='<p>Our buildings could not load. Please refresh the page.</p>'}
- box.querySelectorAll('.card').forEach((el,i)=>el.style.transitionDelay=(i%3*120)+'ms');
+/* rentals + short-stay cards (fixed, two cards) */
+(()=>{const box=document.getElementById('featured');
+ box.querySelectorAll('.card').forEach((el,i)=>el.style.transitionDelay=(i*120)+'ms');
  box.querySelectorAll('img').forEach(img=>{img.complete?fitWhole(img):img.addEventListener('load',()=>fitWhole(img))});
  KMreveal(box);})();
 </script>
