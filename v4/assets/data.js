@@ -36,7 +36,7 @@
       const go = () => res(window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY));
       if (window.supabase?.createClient) return go();
       const s = document.createElement("script");
-      s.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js";
+      s.src = BASE + "assets/vendor/supabase-js-2.120.0.min.js"; // pinned copy kept on our own server (update on purpose, not automatically)
       s.onload = go; s.onerror = () => rej(new Error("Could not load the database library. Check the internet connection."));
       document.head.appendChild(s);
     });

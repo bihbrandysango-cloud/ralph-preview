@@ -7,6 +7,7 @@ RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
 # Hide folders that are not part of the public site
 RedirectMatch 404 ^/supabase(/|$)
+RedirectMatch 404 ^/tools(/|$)
 
 # Security headers
 <IfModule mod_headers.c>
