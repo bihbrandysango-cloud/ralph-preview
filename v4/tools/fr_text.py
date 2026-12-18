@@ -646,4 +646,12 @@ FR = {
 "Who will open for us on site?": "Qui nous ouvrira sur place ?",
 "Name and phone, if not you": "Nom et téléphone, si ce n'est pas vous",
 "We'll contact you to confirm the visit.": "Nous vous contacterons pour confirmer la visite.",
+
+    'Apply to rent a Kingz Mind flat in Cameroon. Three short steps on your phone, with your ID and income proof. We reply within 24 hours.': 'Faites une demande de location d’un appartement Kingz Mind au Cameroun. Trois étapes courtes sur votre téléphone, avec votre pièce d’identité et un justificatif de revenus. Réponse sous 24 heures.',
+    'Ask Kingz Mind for a building quote: houses, duplexes and apartment blocks, from plans to keys. Tell us about your land and budget.': 'Demandez un devis de construction à Kingz Mind : maisons, duplex et immeubles, des plans à la remise des clés. Parlez-nous de votre terrain et de votre budget.',
+    'Buy or sell land with Kingz Mind. We check the papers of every plot we handle. Tell us the area, size and budget you need.': 'Achetez ou vendez un terrain avec Kingz Mind. Nous vérifions les papiers de chaque terrain que nous traitons. Indiquez le quartier, la superficie et le budget.',
+    'Let Kingz Mind manage your house or flats: finding tenants, collecting rent and handling repairs, with reports you can follow from abroad.': 'Confiez la gestion de votre maison ou de vos appartements à Kingz Mind : recherche de locataires, encaissement des loyers et réparations, avec des comptes rendus à suivre depuis l’étranger.',
+    'Ask Kingz Mind to renovate or repair a home or building: roofing, plumbing, electrics, painting and finishing. Send photos for a quote.': 'Demandez à Kingz Mind de rénover ou réparer une maison ou un immeuble : toiture, plomberie, électricité, peinture et finitions. Envoyez des photos pour un devis.',
+    'Since 2016': 'Depuis 2016',
+    'Who we work with': 'Nos partenaires',
 }

@@ -6,7 +6,7 @@
 <meta content="Une histoire de Kingz Mind Construction." name="description"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Jost:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
-<link href="../assets/site.css?v=4.9" rel="stylesheet"/>
+<link href="../assets/site.css?v=5.0" rel="stylesheet"/>
 <link href="../favicon.ico" rel="icon" sizes="any"/><link href="../img/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/><link href="../apple-touch-icon.png" rel="../apple-touch-icon"/><link href="../site.webmanifest" rel="manifest"/><meta content="#0C0C0C" name="theme-color"/>
 <meta content="website" property="og:type"/><meta content="Kingz Mind Construction" property="og:site_name"/><meta content="Actualités · Kingz Mind Construction" property="og:title"/><meta content="Une histoire de Kingz Mind Construction." property="og:description"/><meta content="https://ralph-preview.vercel.app/v4/img/og-image.jpg" property="og:image"/><meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/><meta content="summary_large_image" name="twitter:card"/>
 <script src="../assets/lang.js?v=1"></script>
@@ -16,12 +16,12 @@
 <main>
 <section class="sec" style="padding-top:140px"><div class="wrap" id="art" style="max-width:820px"><div class="empty">Chargement…</div></div></section>
 </main>
-<script src="../assets/config.js?v=4.8"></script><script src="../assets/demo-data.js?v=4.8"></script><script src="../assets/data.js?v=4.8"></script><script src="../assets/site.js?v=4.8"></script>
+<script src="../assets/config.js?v=5.0"></script><script src="../assets/demo-data.js?v=5.0"></script><script src="../assets/data.js?v=5.0"></script><script src="../assets/site.js?v=5.0"></script>
 <script>
 (async()=>{const K=KM,box=document.getElementById('art'),slug=new URLSearchParams(location.search).get('n');
  let n=null;try{n=slug&&await K.article(slug)}catch(e){console.error(e)}
  if(!n){box.innerHTML='<div class="empty">Cette histoire est introuvable. <a href="news.html" style="text-decoration:underline">Toutes les actualités</a>.</div>';return}
- document.title=n.title+' · Kingz Mind Construction';
+ document.title=n.title+' · Kingz Mind Construction';const md=document.querySelector('meta[name=description]');if(md&&n.summary)md.content=n.summary;
  box.innerHTML=`<p class="cap-s" style="color:var(--orange-dk)"><a href="news.html">← Actualités</a> · ${K.esc(K.date(n.published_at))}</p>
   <h1 style="font-family:var(--serif);font-weight:500;font-size:clamp(40px,5vw,68px);color:var(--ink);line-height:1.04;margin:14px 0 26px">${K.esc(n.title)}</h1>
   ${n.cover_url?`<img src="${K.esc(K.url(n.cover_url))}" alt="" style="width:100%;border-radius:12px;margin-bottom:30px">`:''}

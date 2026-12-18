@@ -16,6 +16,9 @@
    <div style="display:flex;gap:10px;align-items:center">${window.KMLANG ? `<div class="lang-sw" role="group" aria-label="${T("Language", "Langue")}">${window.KMLANG.html}</div>` : ""}<button class="btn ghost book" data-book>${T("Book a visit", "Rendez-vous")}</button><button class="menu-btn" id="mb" aria-label="${T("Open menu", "Ouvrir le menu")}" aria-expanded="false"><i></i></button></div>
   </div>`;
   document.body.prepend(hd);
+  const mainEl = document.querySelector("main");
+  if (mainEl) { if (!mainEl.id) mainEl.id = "main"; mainEl.tabIndex = -1;
+    const sk = document.createElement("a"); sk.className = "skip"; sk.href = "#" + mainEl.id; sk.textContent = T("Skip to content", "Aller au contenu"); document.body.prepend(sk); }
   if (!heroDark) hd.classList.add("solid");
   const onScroll = () => hd.classList.toggle("solid", !heroDark || scrollY > Math.min(innerHeight * 0.85 - 80, (document.querySelector(".hero,.phero")?.offsetHeight || 400) - 80));
   addEventListener("scroll", onScroll, { passive: true }); onScroll();

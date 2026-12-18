@@ -436,3 +436,10 @@ footer .fo-dir:hover{background:#fff}
 header.solid .lang-sw{border-color:var(--line)}
 @media(max-width:860px){.lang-sw{height:36px}.lang-sw a{padding:0 9px}}
 @media(max-width:480px){.brand{gap:8px}.brand img{height:34px}.brand b{font-size:16px;letter-spacing:.06em}.brand small{font-size:7.5px;letter-spacing:.3em}.lang-sw{height:34px;font-size:11px}.lang-sw a{padding:0 7px}.menu-btn{width:40px;height:40px}header .hbar>div:last-child{gap:6px!important}}
+
+/* keyboard users: clear outline on the item that has focus (mouse clicks don't show it) */
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:2px}
+header .hbar :focus-visible,.foot :focus-visible{outline-color:var(--orange)}
+.skip{position:absolute;left:12px;top:-60px;z-index:300;background:var(--ink);color:#fff;padding:10px 16px;font-size:14px}
+.skip:focus{top:12px}
+main:focus{outline:none}
