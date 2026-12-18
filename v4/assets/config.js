@@ -12,7 +12,8 @@ window.KM_CONFIG = {
   WHATSAPP: "237676744858",  // Mr Agbor's WhatsApp (country code, no +), also used for calls
   PHONE: "+237 676 744 858", // calls
   EMAIL: "",                 // TODO: Ralph's business email
-  OFFICE: "Buea, South West Region, Cameroon", // office
-  OFFICE_MAP: "https://www.google.com/maps?q=4.1541,9.2401", // Google Maps pin of the office
+  OFFICE: "Small Soppo Long Street, Buea, Cameroon", // office
+  OFFICE_MAP: "https://www.google.com/maps/search/?api=1&query=Kingz%20Mind%20Small%20Soppo%20Long%20Street%20Buea", // Google Maps pin of the office
+  OFFICE_EMBED: "https://maps.google.com/maps?q=Kingz%20Mind%20Buea&z=16&output=embed", // map shown on Home, Contact
   SHEET_ENDPOINT: "https://script.google.com/macros/s/AKfycbxP1e4l8LcJSP0PQjdhZDRwPYhTjEpP_qO4qj_M1OfELATID9eFB4Jd9A2q6igybr55Wg/exec"
 };

@@ -5,7 +5,7 @@
 <meta name="description" content="Contact Kingz Mind Construction: book a visit, send an enquiry or message us on WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=4.3">
+<link rel="stylesheet" href="assets/site.css?v=4.6">
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="site.webmanifest"><meta name="theme-color" content="#0C0C0C">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Kingz Mind Construction"><meta property="og:title" content="Contact · Kingz Mind Construction"><meta property="og:description" content="Contact Kingz Mind Construction: book a visit, send an enquiry or message us on WhatsApp."><meta property="og:image" content="https://ralph-preview.vercel.app/v4/img/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 </head>
@@ -16,6 +16,7 @@
  <div class="in"><p class="cap-s">Contact</p><h1>Tell us what you need</h1><p>We reply within 24 hours, by phone, WhatsApp or email.</p></div>
  <span class="label">Design visual</span>
 </section>
+<section id="office" data-office></section>
 <section class="sec"><div class="wrap cgrid">
  <div class="fade"><p class="cap-s">Schedule an appointment</p><h2>Book a visit or a call</h2>
   <p class="lead">Pick a service and a day that suits you. We confirm by phone or WhatsApp.</p>
@@ -26,9 +27,9 @@
    <a href="land/"><b>Land</b>Buy or sell a plot</a><a href="construction/"><b>Construction</b>Get a building quote</a><a href="apply/"><b>Rentals</b>Apply to rent a flat</a><a href="owners/"><b>Property management</b>Hand over your property</a><a href="renovation/"><b>Renovation</b>Request a repair</a></div></div>
 </div></section>
 </main>
-<script src="assets/config.js?v=4.5"></script><script src="assets/demo-data.js?v=4.5"></script><script src="assets/data.js?v=4.5"></script><script src="assets/site.js?v=4.5"></script>
+<script src="assets/config.js?v=4.6"></script><script src="assets/demo-data.js?v=4.6"></script><script src="assets/data.js?v=4.6"></script><script src="assets/site.js?v=4.6"></script>
 <script>
-const C=KM.C;document.getElementById('info').innerHTML=[['Office',C.OFFICE&&(KM.esc(C.OFFICE)+(C.OFFICE_MAP?` · <a href="${KM.esc(C.OFFICE_MAP)}" target="_blank" rel="noopener">Get directions</a>`:''))],['Phone',C.PHONE&&`<a href="tel:${C.PHONE.replace(/\s/g,'')}">${KM.esc(C.PHONE)}</a>`],['Email',C.EMAIL&&`<a href="mailto:${KM.esc(C.EMAIL)}">${KM.esc(C.EMAIL)}</a>`],['WhatsApp',`<a href="${KM.wa('Hello Kingz Mind')}" target="_blank" rel="noopener">Chat with us</a>`]]
+const C=KM.C;document.getElementById('info').innerHTML=[['Phone',C.PHONE&&`<a href="tel:${C.PHONE.replace(/\s/g,'')}">${KM.esc(C.PHONE)}</a>`],['Email',C.EMAIL&&`<a href="mailto:${KM.esc(C.EMAIL)}">${KM.esc(C.EMAIL)}</a>`],['WhatsApp',`<a href="${KM.wa('Hello Kingz Mind')}" target="_blank" rel="noopener">Chat with us</a>`]]
  .filter(x=>x[1]).map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join('');
 </script>
 </body></html>

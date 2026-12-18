@@ -31,9 +31,23 @@
     tiktok: '<path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-1.8-2.5V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.4 7.4 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z"/>',
     linkedin: '<path d="M4 9h4v12H4zM6 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm4 6h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.5-2.1 2.9V21h-4z"/>',
     youtube: '<path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3z"/>',
+    pin: '<path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/>',
+    phone: '<path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/>',
     whatsapp: '<path d="M12 2a10 10 0 0 0-8.6 15l-1.4 5 5.1-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/>'
   };
   const svg = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
+  // ---------- office: "Visit our office" block (Home + Contact) ----------
+  const tel = C.PHONE ? C.PHONE.replace(/\s/g, "") : "";
+  document.querySelectorAll("[data-office]").forEach((el) => {
+    if (!C.OFFICE) { el.remove(); return; }
+    el.classList.add("visit");
+    el.innerHTML = `<div class="wrap visit-grid">
+     <div class="fade"><p class="cap-s">Visit our office</p><h2>Come and see us in Buea</h2>
+      <p class="addr">${svg("pin")}<span><b>Kingz Mind Construction</b>${K.esc(C.OFFICE)}</span></p>
+      <div class="visit-btns">${C.OFFICE_MAP ? `<a class="btn solid" href="${K.esc(C.OFFICE_MAP)}" target="_blank" rel="noopener">${svg("pin")}Get directions</a>` : ""}${tel ? `<a class="btn dark" href="tel:${K.esc(tel)}">${svg("phone")}Call ${K.esc(C.PHONE)}</a>` : ""}<a class="btn ghost-dk" href="${K.wa("Hello Kingz Mind, I would like to visit your office.")}" target="_blank" rel="noopener">${svg("whatsapp")}WhatsApp</a></div></div>
+     ${C.OFFICE_EMBED ? `<div class="map fade"><iframe src="${K.esc(C.OFFICE_EMBED)}" title="Map of the Kingz Mind office in Buea" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>` : ""}
+    </div>`;
+  });
   const socials = Object.entries(S).filter(([, v]) => v).map(([k, v]) => `<a href="${K.esc(v)}" target="_blank" rel="noopener" aria-label="${k}">${svg(k)}</a>`).join("")
     + `<a href="${K.wa()}" target="_blank" rel="noopener" aria-label="WhatsApp">${svg("whatsapp")}</a>`;
 
@@ -48,11 +62,10 @@
    <div class="foot"><div><img src="${B}assets/km-logo-orange.webp" alt="Kingz Mind Construction, Redefining Comfort Living"></div>
     <div><h5>Services</h5><a href="${B}land/">Land</a><a href="${B}construction/">Construction</a><a href="${B}apply/">Rentals</a><a href="${B}owners/">Property management</a><a href="${B}renovation/">Renovation</a></div>
     <div><h5>Company</h5><a href="${B}about.html">About</a><a href="${B}projects.html">Projects</a><a href="${B}rentals.html">Rentals</a><a href="${B}news.html">News</a><a href="${B}privacy.html">Privacy</a></div>
-    <div><h5>Office</h5><span style="display:block;padding:5px 0">${K.esc(C.OFFICE || "Cameroon")}</span>${C.OFFICE_MAP ? `<a href="${K.esc(C.OFFICE_MAP)}" target="_blank" rel="noopener">Get directions</a>` : ""}${C.PHONE ? `<a href="tel:${K.esc(C.PHONE.replace(/\s/g, ""))}">${K.esc(C.PHONE)}</a>` : ""}${C.EMAIL ? `<a href="mailto:${K.esc(C.EMAIL)}">${K.esc(C.EMAIL)}</a>` : ""}<a href="${K.wa()}">WhatsApp</a></div></div>
+    <div class="foot-office"><h5>Visit our office</h5><p class="fo-addr">${svg("pin")}<b>${K.esc(C.OFFICE || "Cameroon")}</b></p>${C.OFFICE_MAP ? `<a class="fo-dir" href="${K.esc(C.OFFICE_MAP)}" target="_blank" rel="noopener">${svg("pin")}Get directions</a>` : ""}${C.PHONE ? `<a href="tel:${K.esc(C.PHONE.replace(/\s/g, ""))}">${K.esc(C.PHONE)}</a>` : ""}${C.EMAIL ? `<a href="mailto:${K.esc(C.EMAIL)}">${K.esc(C.EMAIL)}</a>` : ""}<a href="${K.wa()}">WhatsApp</a></div></div>
    <div class="legal"><span>© ${new Date().getFullYear()} Kingz Mind Construction</span><span>Prices in FCFA · MTN and Orange Mobile Money</span></div>
   </div></footer>
   <div class="wa-float"><span>Need help? Chat with us</span><a href="${K.wa("Hello Kingz Mind, I have a question.")}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">${svg("whatsapp")}</a></div>
-  <div class="draft">Draft v4 · not live${K.DEMO ? " · demo data" : ""}</div>
   <div class="modal" id="book" role="dialog" aria-modal="true" aria-labelledby="bookt"><div class="box">
    <button class="x" data-close aria-label="Close">×</button>
    <p class="cap-s">Schedule an appointment</p><h3 id="bookt">Book a visit or a call</h3>
