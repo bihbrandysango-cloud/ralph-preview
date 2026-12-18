@@ -7,6 +7,9 @@
   const me = document.currentScript && document.currentScript.src;
   const BASE = me ? me.replace(/assets\/data\.js.*$/, "") : "./";
   const DEMO = !(C.SUPABASE_URL && C.SUPABASE_ANON_KEY);
+  const FR = document.documentElement.lang === "fr";          // French pages live in /fr/
+  const PB = BASE + (FR ? "fr/" : "");                         // base for links to other pages (same language)
+  const T = (en, fr) => (FR ? fr : en);
   const LS = "km-demo-";
 
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -15,7 +18,7 @@
   const wa = (text) => "https://wa.me/" + (C.WHATSAPP || "") + (text ? "?text=" + encodeURIComponent(text) : "");
   const slugify = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
   const date = (d) => { if (!d) return ""; const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d); const x = m ? new Date(+m[1], m[2] - 1, +m[3]) : new Date(d);
-    return isNaN(x) ? "" : x.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }); };
+    return isNaN(x) ? "" : x.toLocaleDateString(FR ? "fr-FR" : "en-GB", { day: "numeric", month: "short", year: "numeric" }); };
   const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now() + "-" + Math.random().toString(16).slice(2));
 
   // ---------- demo storage ----------
@@ -93,7 +96,7 @@
       if (window.turnstile) return res();
       const s = document.createElement("script");
       s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"; s.async = true;
-      s.onload = () => res(); s.onerror = () => { tsP = null; rej(new Error("The spam check could not load. Check the internet connection and try again.")); };
+      s.onload = () => res(); s.onerror = () => { tsP = null; rej(new Error(T("The spam check could not load. Check the internet connection and try again.", "Le contrôle anti-spam n’a pas pu se charger. Vérifiez la connexion internet et réessayez."))); };
       document.head.appendChild(s);
     });
     return tsP;
@@ -108,8 +111,8 @@
       const id = window.turnstile.render(box, {
         sitekey: C.TURNSTILE_SITE_KEY, appearance: "interaction-only",
         callback: (t) => done(res, t),
-        "error-callback": () => done(rej, new Error("The spam check failed. Please try again.")),
-        "timeout-callback": () => done(rej, new Error("The spam check timed out. Please try again.")),
+        "error-callback": () => done(rej, new Error(T("The spam check failed. Please try again.", "Le contrôle anti-spam a échoué. Veuillez réessayer."))),
+        "timeout-callback": () => done(rej, new Error(T("The spam check timed out. Please try again.", "Le contrôle anti-spam a expiré. Veuillez réessayer."))),
       });
     });
   }
@@ -119,6 +122,10 @@
   // Demo: kept in this browser only.
   async function send(table, row, files) {
     if (!["enquiries", "appointments", "subscribers"].includes(table)) throw new Error("Not allowed");
+    if (FR) { // tell Mr Agbor the visitor reads French (data itself stays in English)
+      if (table === "enquiries") row = { ...row, fields: { Language: "French", ...(row.fields || {}) } };
+      if (table === "appointments") row = { ...row, message: "[French speaker] " + (row.message || "") };
+    }
     if (!DEMO) {
       const token = await spamToken();
       const r = await fetch(C.SUPABASE_URL + "/functions/v1/submit", {
@@ -127,7 +134,7 @@
         body: JSON.stringify({ table, row, files: files || [], token }),
       });
       const j = await r.json().catch(() => ({}));
-      if (!r.ok || !j.ok) throw new Error(j.error || "It did not send. Please try again.");
+      if (!r.ok || !j.ok) throw new Error(FR ? "L’envoi a échoué. Veuillez réessayer." : (j.error || "It did not send. Please try again."));
       return j;
     }
     const list = lsGet(table, []);
@@ -217,8 +224,12 @@
     return new File([b], "photo.jpg", { type: "image/jpeg" });
   }
 
-  const LABEL = { rent: "For rent", sale: "For sale", land: "Land", project: "Project" };
-  const STATUS = { available: "Available", let: "Let", sold: "Sold", under_construction: "Under construction", completed: "Completed" };
+  const LABEL = FR ? { rent: "À louer", sale: "À vendre", land: "Terrain", project: "Projet" }
+                   : { rent: "For rent", sale: "For sale", land: "Land", project: "Project" };
+  const STATUS = FR ? { available: "Disponible", let: "Loué", sold: "Vendu", under_construction: "En construction", completed: "Terminé" }
+                    : { available: "Available", let: "Let", sold: "Sold", under_construction: "Under construction", completed: "Completed" };
+  const IMG = FR ? { "Artist's impression": "Vue d’artiste", "Design visual": "Visuel de conception", "Photo": "Photo" } : {};
+  const img = (l) => IMG[l] || l || "";
 
-  window.KM = { date, DEMO, BASE, C, esc, url, fcfa, wa, slugify, properties, property, news, article, send, admin, LABEL, STATUS };
+  window.KM = { date, DEMO, BASE, PB, FR, T, img, C, esc, url, fcfa, wa, slugify, properties, property, news, article, send, admin, LABEL, STATUS };
 })();

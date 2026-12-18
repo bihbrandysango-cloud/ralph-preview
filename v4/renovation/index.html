@@ -66,19 +66,26 @@ input[readonly]{background:#F3F4F6}
 .foot .in{max-width:980px;margin:0 auto;padding:18px 20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .grid>*,.cond>*{min-width:0}.wrap{overflow-wrap:anywhere}
 @media(max-width:700px){.top .in{flex-wrap:wrap;gap:14px;padding:16px}.top img{height:84px;width:auto}.top .name{font-size:17px}
- .top .contact{text-align:left;width:100%;border-top:1px solid #222;padding-top:10px}.top .contact a{display:inline;margin-left:6px}
+ .top .contact{text-align:left;width:100%;border-top:1px solid #222;padding-top:10px;white-space:normal}.top .contact a{display:inline;margin-left:6px}
  .grid{grid-template-columns:1fr}.pay{grid-template-columns:1fr}h1{font-size:25px}.panel{padding:20px}}
 .top .svc a{color:#B9B4A8;text-decoration:none;padding-bottom:3px;border-bottom:1px solid transparent}
 .top .svc a:hover{color:#fff}.top .svc a.on{color:#fff;font-weight:600;border-bottom-color:#D4A84C}
 .foot a{color:inherit;text-decoration:none}.foot a:hover{color:var(--ink)}
+.lang-sw{display:inline-flex;border:1px solid #444;margin-bottom:10px;font-size:11.5px;font-weight:600;letter-spacing:.12em}.lang-sw a{display:inline-block!important;margin:0!important;padding:6px 10px;color:#B9B4A8!important;font-size:11.5px!important}.lang-sw a.on{background:#FE9800;color:#111!important}
 </style><link rel="icon" href="../favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><link rel="manifest" href="../site.webmanifest"><meta name="theme-color" content="#0C0C0C">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Kingz Mind Construction"><meta property="og:title" content="Renovation &amp; Repairs Request · Kingz Mind"><meta property="og:description" content="Land, construction, rentals, property management and renovation across Africa."><meta property="og:image" content="https://ralph-preview.vercel.app/v4/img/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<script src="../assets/lang.js?v=1"></script>
+
+
+
+
+<link rel="alternate" hreflang="en" href="https://ralph-preview.vercel.app/v4/renovation/"><link rel="alternate" hreflang="fr" href="https://ralph-preview.vercel.app/v4/fr/renovation/"><link rel="alternate" hreflang="x-default" href="https://ralph-preview.vercel.app/v4/renovation/">
 </head><body>
 <header class="top"><div class="in">
 <a href="../index.html"><img src="../assets/km-crest.jpg" alt="Kingz Mind Construction, back to home page"></a>
 <div class="co"><div class="name"><a href="../index.html">KINGZ MIND</a></div><div class="tag">Redefining Comfort Living</div>
 <nav class="svc" aria-label="Kingz Mind services"><a href="../apply/" class="">Rentals</a><a href="../construction/" class="">Construction</a><a href="../renovation/" class="on">Renovation</a><a href="../owners/" class="">Property management</a><a href="../land/" class="">Land</a></nav></div>
-<div class="contact">Questions before you start?<a href="https://wa.me/237676744858">WhatsApp us</a></div>
+<div class="contact"><div class="lang-sw" data-lang-switch></div>Questions before you start?<a href="https://wa.me/237676744858">WhatsApp us</a></div>
 </div></header>
 <div class="titlebar"><div class="in">
 <div class="eyebrow">Renovation · Request a quote</div>
@@ -151,7 +158,7 @@ function show(){P.forEach((p,k)=>p.classList.toggle('on',k===i));[...bar.childre
 // chips
 document.querySelectorAll('[data-chips]').forEach(g=>g.addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;
  if(g.hasAttribute('data-multi'))c.classList.toggle('on');else{g.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));c.classList.add('on')}
- const t=g.dataset.toggleChip;if(t)document.querySelectorAll(`[data-cond="${t}"]`).forEach(x=>x.classList.toggle('on',c.textContent.startsWith('Yes')));
+ const t=g.dataset.toggleChip;if(t)document.querySelectorAll(`[data-cond="${t}"]`).forEach(x=>x.classList.toggle('on',(c.dataset.en||c.textContent).startsWith('Yes')));
  if(g.hasAttribute('data-switch')){const v=c.dataset.v;document.querySelectorAll('[data-case]').forEach(x=>x.classList.toggle('on',x.dataset.case===v));
   const gn=document.getElementById('gneed');if(gn)gn.textContent=(v==='stu'||v==='none')?'required for you':'optional';}
  g.classList.remove('bad');save();}));
@@ -163,12 +170,12 @@ const b64=f=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result
 document.querySelectorAll('[data-up]').forEach(u=>u.querySelector('input').addEventListener('change',async e=>{const label=u.dataset.up;FILES[label]=[];const span=u.querySelector('span');
  for(const f of e.target.files){if(f.size>5*1024*1024&&!f.type.startsWith('image/')){span.textContent='✗ '+f.name+' is over 5 MB. Please choose a smaller file.';u.classList.remove('done');return}FILES[label].push(await shrink(f))}
  u.classList.add('done');span.textContent='✓ '+FILES[label].map(f=>f.name).join(', ')+' added. Tap to change.'}));
-function labelFor(el){const box=el.closest('div');const l=box&&box.querySelector('label');return (l?l.textContent:el.name).replace(/\*/g,'').replace(/\s+/g,' ').trim()}
+function labelFor(el){const box=el.closest('div');const l=box&&box.querySelector('label');return (l?(l.dataset.en||l.textContent):el.name).replace(/\*/g,'').replace(/\s+/g,' ').trim()}
 async function collect(){const f={'Form':'Renovation request'};
  document.querySelectorAll('#f input:not([type=file]),#f select,#f textarea').forEach(el=>{if(el.type==='checkbox'){f[labelFor(el)||el.name]=el.checked?'Yes':'No';return}if(!el.value)return;if(el.closest('.cond')&&!el.closest('.cond').classList.contains('on'))return;
   let k=el.name==='name'?'Full name':labelFor(el);if(el.name==='r1')k='Reference 1';if(el.name==='r1p')k='Reference 1 phone';if(el.name==='r2')k='Reference 2';if(el.name==='r2p')k='Reference 2 phone';f[k]=el.value});
- document.querySelectorAll('[data-chips]').forEach(g=>{const on=[...g.querySelectorAll('.chip.on')].map(c=>c.textContent);if(!on.length)return;const box=g.parentElement;const l=box.querySelector('label');f[(l?l.textContent:g.dataset.chips).replace(/\*/g,'').trim()]=on.join(', ')});
- const pay=document.querySelector('[data-pay].on');if(pay)f['Fee paid with']=pay.querySelector('b').textContent;
+ document.querySelectorAll('[data-chips]').forEach(g=>{const on=[...g.querySelectorAll('.chip.on')].map(c=>c.dataset.en||c.textContent);if(!on.length)return;const box=g.parentElement;const l=box.querySelector('label');f[(l?(l.dataset.en||l.textContent):g.dataset.chips).replace(/\*/g,'').trim()]=on.join(', ')});
+ const pay=document.querySelector('[data-pay].on');if(pay)f['Fee paid with']=pay.querySelector('b').dataset.en||pay.querySelector('b').textContent;
  const files=[];for(const [label,list] of Object.entries(FILES))for(const fl of list)files.push({label,name:fl.name,type:fl.type,data:await b64(fl)});
  return {fields:f,files}}
 document.querySelectorAll('[data-pay]').forEach(d=>d.addEventListener('click',()=>{document.querySelectorAll('[data-pay]').forEach(x=>x.classList.remove('on'));d.classList.add('on')}));
@@ -191,5 +198,5 @@ let t;function save(){clearTimeout(t);t=setTimeout(()=>{try{const d={};new FormD
 document.getElementById('f').addEventListener('input',e=>{e.target.classList.remove('bad');save()});
 try{const d=JSON.parse(localStorage.getItem('km-ren')||'{}');Object.entries(d).forEach(([k,v])=>{const el=document.querySelector(`[name="${k}"]`);if(el&&el.type!=='checkbox')el.value=v})}catch(e){}
 show();
-</script><script src="../assets/config.js?v=4.5"></script><script src="../assets/data.js?v=4.5"></script>
+</script><script src="../assets/config.js?v=4.8"></script><script src="../assets/data.js?v=4.8"></script>
 </body></html>

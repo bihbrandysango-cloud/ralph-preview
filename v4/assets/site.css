@@ -427,3 +427,12 @@ footer .fo-dir:hover{background:#fff}
 .lc-btn svg{width:16px;height:16px;fill:var(--ink)}
 .loc-card:hover .lc-btn{background:#fff}
 @media(max-width:860px){.loc-card{aspect-ratio:auto;padding:46px 22px}.loc-card::after{width:300px;height:300px}}
+
+/* EN | FR language switch */
+.lang-sw{display:flex;align-items:center;border:1px solid currentColor;height:40px;font-size:12px;font-weight:500;letter-spacing:.14em}
+.lang-sw a{padding:0 11px;height:100%;display:flex;align-items:center;opacity:.6}
+.lang-sw a.on{opacity:1;background:var(--orange);color:var(--ink)}
+.lang-sw a:not(.on):hover{opacity:1}
+header.solid .lang-sw{border-color:var(--line)}
+@media(max-width:860px){.lang-sw{height:36px}.lang-sw a{padding:0 9px}}
+@media(max-width:480px){.brand{gap:8px}.brand img{height:34px}.brand b{font-size:16px;letter-spacing:.06em}.brand small{font-size:7.5px;letter-spacing:.3em}.lang-sw{height:34px;font-size:11px}.lang-sw a{padding:0 7px}.menu-btn{width:40px;height:40px}header .hbar>div:last-child{gap:6px!important}}
