@@ -9,9 +9,10 @@ window.KM_CONFIG = {
   SUPABASE_ANON_KEY: "sb_publishable_Be4ndyQFO33UInvcp7Y04Q_7bmMNgYN",     // the long "anon public" key
   TURNSTILE_SITE_KEY: "0x4AAAAAAGqt2-eeD0AwJeZ3", // Cloudflare Turnstile (public site key; the secret key lives only in Supabase)
   SOCIAL: { facebook: "", instagram: "", tiktok: "", linkedin: "", youtube: "" }, // TODO: Ralph's pages (full links)
-  WHATSAPP: "237653527661",  // TODO: replace with Ralph's WhatsApp number (country code, no +)
-  PHONE: "+237 653 527 661", // TODO: Ralph's phone
+  WHATSAPP: "237676744858",  // Mr Agbor's WhatsApp (country code, no +), also used for calls
+  PHONE: "+237 676 744 858", // calls
   EMAIL: "",                 // TODO: Ralph's business email
-  OFFICE: "Cameroon",        // TODO: office address
+  OFFICE: "Buea, South West Region, Cameroon", // office
+  OFFICE_MAP: "https://www.google.com/maps?q=4.1541,9.2401", // Google Maps pin of the office
   SHEET_ENDPOINT: "https://script.google.com/macros/s/AKfycbxP1e4l8LcJSP0PQjdhZDRwPYhTjEpP_qO4qj_M1OfELATID9eFB4Jd9A2q6igybr55Wg/exec"
 };

@@ -28,7 +28,7 @@
 </main>
 <script src="assets/config.js?v=4.5"></script><script src="assets/demo-data.js?v=4.5"></script><script src="assets/data.js?v=4.5"></script><script src="assets/site.js?v=4.5"></script>
 <script>
-const C=KM.C;document.getElementById('info').innerHTML=[['Office',C.OFFICE],['Phone',C.PHONE&&`<a href="tel:${C.PHONE.replace(/\s/g,'')}">${KM.esc(C.PHONE)}</a>`],['Email',C.EMAIL&&`<a href="mailto:${KM.esc(C.EMAIL)}">${KM.esc(C.EMAIL)}</a>`],['WhatsApp',`<a href="${KM.wa('Hello Kingz Mind')}" target="_blank" rel="noopener">Chat with us</a>`]]
+const C=KM.C;document.getElementById('info').innerHTML=[['Office',C.OFFICE&&(KM.esc(C.OFFICE)+(C.OFFICE_MAP?` · <a href="${KM.esc(C.OFFICE_MAP)}" target="_blank" rel="noopener">Get directions</a>`:''))],['Phone',C.PHONE&&`<a href="tel:${C.PHONE.replace(/\s/g,'')}">${KM.esc(C.PHONE)}</a>`],['Email',C.EMAIL&&`<a href="mailto:${KM.esc(C.EMAIL)}">${KM.esc(C.EMAIL)}</a>`],['WhatsApp',`<a href="${KM.wa('Hello Kingz Mind')}" target="_blank" rel="noopener">Chat with us</a>`]]
  .filter(x=>x[1]).map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join('');
 </script>
 </body></html>

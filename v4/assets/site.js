@@ -48,7 +48,7 @@
    <div class="foot"><div><img src="${B}assets/km-logo-orange.webp" alt="Kingz Mind Construction, Redefining Comfort Living"></div>
     <div><h5>Services</h5><a href="${B}land/">Land</a><a href="${B}construction/">Construction</a><a href="${B}apply/">Rentals</a><a href="${B}owners/">Property management</a><a href="${B}renovation/">Renovation</a></div>
     <div><h5>Company</h5><a href="${B}about.html">About</a><a href="${B}projects.html">Projects</a><a href="${B}rentals.html">Rentals</a><a href="${B}news.html">News</a><a href="${B}privacy.html">Privacy</a></div>
-    <div><h5>Office</h5><span style="display:block;padding:5px 0">${K.esc(C.OFFICE || "Cameroon")}</span>${C.PHONE ? `<a href="tel:${K.esc(C.PHONE.replace(/\s/g, ""))}">${K.esc(C.PHONE)}</a>` : ""}${C.EMAIL ? `<a href="mailto:${K.esc(C.EMAIL)}">${K.esc(C.EMAIL)}</a>` : ""}<a href="${K.wa()}">WhatsApp</a></div></div>
+    <div><h5>Office</h5><span style="display:block;padding:5px 0">${K.esc(C.OFFICE || "Cameroon")}</span>${C.OFFICE_MAP ? `<a href="${K.esc(C.OFFICE_MAP)}" target="_blank" rel="noopener">Get directions</a>` : ""}${C.PHONE ? `<a href="tel:${K.esc(C.PHONE.replace(/\s/g, ""))}">${K.esc(C.PHONE)}</a>` : ""}${C.EMAIL ? `<a href="mailto:${K.esc(C.EMAIL)}">${K.esc(C.EMAIL)}</a>` : ""}<a href="${K.wa()}">WhatsApp</a></div></div>
    <div class="legal"><span>© ${new Date().getFullYear()} Kingz Mind Construction</span><span>Prices in FCFA · MTN and Orange Mobile Money</span></div>
   </div></footer>
   <div class="wa-float"><span>Need help? Chat with us</span><a href="${K.wa("Hello Kingz Mind, I have a question.")}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">${svg("whatsapp")}</a></div>
