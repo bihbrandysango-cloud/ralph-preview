@@ -42,7 +42,7 @@ header.solid .hbar .get{color:var(--ink)}
 .hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(46px,7.2vw,104px);line-height:1;margin:22px 0 0;letter-spacing:.01em;opacity:0;animation:up 1.2s .45s ease forwards}
 .hero .rule{width:0;height:1px;background:var(--orange);margin:26px auto;animation:grow 1.4s .9s ease forwards}
 @keyframes grow{to{width:120px}}
-.hero p{max-width:620px;margin:0;font-weight:300;font-size:18px;opacity:0;animation:up 1.2s .8s ease forwards}
+.hero p{max-width:620px;margin:0;font-weight:300;font-size:18px;opacity:0;animation:up .9s .35s ease forwards}
 .hero .acts{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:36px;opacity:0;animation:up 1.2s 1.05s ease forwards}
 @keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 .scroll{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:12px;color:#fff;opacity:.85}
@@ -166,7 +166,7 @@ header.solid .hbar .get{color:var(--ink)}
 footer{background:var(--ink);color:#8F8F8F;padding:80px 0 34px;font-size:14px}
 .foot{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:40px}
 footer img{height:130px}
-footer h5{color:#fff;font-size:11px;letter-spacing:.28em;text-transform:uppercase;font-weight:500;margin:0 0 18px}
+footer h5,footer .fh{color:#fff;font-size:11px;letter-spacing:.28em;text-transform:uppercase;font-weight:500;margin:0 0 18px}
 footer a{display:block;padding:5px 0}footer a:hover{color:var(--orange)}
 .legal{border-top:1px solid #222;margin-top:60px;padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12px}
 .draft{position:fixed;left:14px;bottom:14px;z-index:200;background:var(--orange);color:var(--ink);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:7px 11px}
