@@ -45,7 +45,10 @@
      <div class="fade"><p class="cap-s">Visit our office</p><h2>Come and see us in Buea</h2>
       <p class="addr">${svg("pin")}<span><b>Kingz Mind Construction</b>${K.esc(C.OFFICE)}</span></p>
       <div class="visit-btns">${C.OFFICE_MAP ? `<a class="btn solid" href="${K.esc(C.OFFICE_MAP)}" target="_blank" rel="noopener">${svg("pin")}Get directions</a>` : ""}${tel ? `<a class="btn dark" href="tel:${K.esc(tel)}">${svg("phone")}Call ${K.esc(C.PHONE)}</a>` : ""}<a class="btn ghost-dk" href="${K.wa("Hello Kingz Mind, I would like to visit your office.")}" target="_blank" rel="noopener">${svg("whatsapp")}WhatsApp</a></div></div>
-     ${C.OFFICE_EMBED ? `<div class="map fade"><iframe src="${K.esc(C.OFFICE_EMBED)}" title="Map of the Kingz Mind office in Buea" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>` : ""}
+     ${C.OFFICE_MAP ? `<a class="loc-card fade" href="${K.esc(C.OFFICE_MAP)}" target="_blank" rel="noopener" aria-label="Open the Kingz Mind office in Google Maps">
+      <span class="lc-pin">${svg("pin")}</span><span class="lc-city">Buea</span>
+      <span class="lc-addr">${K.esc(C.OFFICE.replace(/,\s*Buea/i, ""))}</span>
+      <span class="lc-btn">${svg("pin")}Open in Google Maps</span></a>` : ""}
     </div>`;
   });
   const socials = Object.entries(S).filter(([, v]) => v).map(([k, v]) => `<a href="${K.esc(v)}" target="_blank" rel="noopener" aria-label="${k}">${svg(k)}</a>`).join("")

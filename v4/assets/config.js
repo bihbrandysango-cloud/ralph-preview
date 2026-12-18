@@ -14,6 +14,5 @@ window.KM_CONFIG = {
   EMAIL: "",                 // TODO: Ralph's business email
   OFFICE: "Small Soppo Long Street, Buea, Cameroon", // office
   OFFICE_MAP: "https://www.google.com/maps/search/?api=1&query=Kingz%20Mind%20Small%20Soppo%20Long%20Street%20Buea", // Google Maps pin of the office
-  OFFICE_EMBED: "https://maps.google.com/maps?q=Kingz%20Mind%20Buea&z=16&output=embed", // map shown on Home, Contact
   SHEET_ENDPOINT: "https://script.google.com/macros/s/AKfycbxP1e4l8LcJSP0PQjdhZDRwPYhTjEpP_qO4qj_M1OfELATID9eFB4Jd9A2q6igybr55Wg/exec"
 };
