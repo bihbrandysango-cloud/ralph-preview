@@ -103,6 +103,26 @@ tr.row{cursor:pointer}tr.row:hover td{background:#FFFBF3}
   <p class="err hidden" id="lerr"></p>
   <p style="margin:16px 0 0;font-size:13px"><a href="#" id="forgot">Forgot password?</a> · <a href="../index.html">Back to website</a></p>
  </form>
+ <form class="box hidden" id="mfaf" novalidate>
+  <img src="../assets/km-emblem-orange.webp" alt="Kingz Mind">
+  <h1 id="mfat">Two-step sign in</h1>
+  <div id="mfaenroll" class="hidden">
+   <p>For extra safety, this admin page needs a 6-digit code from an app on your phone. Do this once:</p>
+   <ol style="margin:0 0 14px 18px;padding:0;font-size:14px;line-height:1.6;color:var(--muted)">
+    <li>Install <b>Google Authenticator</b> (or Microsoft Authenticator) on your phone.</li>
+    <li>In the app, tap <b>+</b> then <b>Scan a QR code</b>, and scan this:</li>
+   </ol>
+   <div style="text-align:center"><img id="mfaqr" alt="QR code for the authenticator app" style="width:190px;height:190px;background:#fff;padding:8px;border:1px solid var(--line)"></div>
+   <p style="font-size:12.5px;color:var(--muted);word-break:break-all">Can't scan? Type this key in the app instead: <b id="mfasec"></b></p>
+   <p style="font-size:14px">3. Type the 6-digit code the app shows:</p>
+  </div>
+  <p id="mfaask" class="hidden">Open your authenticator app and type the 6-digit code for Kingz Mind.</p>
+  <label for="mfac">6-digit code</label><input id="mfac" inputmode="numeric" autocomplete="one-time-code" maxlength="8" required style="letter-spacing:.3em;font-size:20px;text-align:center">
+  <div style="height:16px"></div>
+  <button class="btn solid" style="width:100%">Confirm</button>
+  <p class="err hidden" id="mfaerr"></p>
+  <p style="margin:16px 0 0;font-size:13px"><a href="#" id="mfaout">Sign out</a></p>
+ </form>
 </section>
 
 <!-- APP -->
@@ -123,7 +143,7 @@ tr.row{cursor:pointer}tr.row:hover td{background:#FFFBF3}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="../assets/config.js?v=4.5"></script><script src="../assets/demo-data.js?v=4.5"></script><script src="../assets/data.js?v=4.5"></script>
+<script src="../assets/config.js?v=5.3"></script><script src="../assets/demo-data.js?v=5.3"></script><script src="../assets/data.js?v=5.3"></script>
 <script>
 const K=KM,A=KM.admin,$=s=>document.querySelector(s),esc=K.esc;
 const main=$('#main');let tab='home';const cache={};
@@ -135,8 +155,14 @@ const waLink=(p,t)=>p?`<a target="_blank" rel="noopener" href="https://wa.me/${e
 
 /* ---------- sign in ---------- */
 if(K.DEMO)$('#ldemo').classList.remove('hidden');
+let MFA=null;
 async function boot(){
  let s=null;try{s=await A.session()}catch(e){console.error(e)}
+ $('#mfaf').classList.add('hidden');$('#lf').classList.remove('hidden');
+ if(s&&(s.needCode||s.needEnroll)){$('#login').classList.remove('hidden');$('#app').classList.add('hidden');$('#lf').classList.add('hidden');$('#mfaf').classList.remove('hidden');$('#mfaerr').classList.add('hidden');$('#mfac').value='';
+  if(s.needCode){MFA={factorId:s.factorId};$('#mfaenroll').classList.add('hidden');$('#mfaask').classList.remove('hidden')}
+  else{$('#mfaask').classList.add('hidden');$('#mfaenroll').classList.remove('hidden');try{MFA=await A.mfaEnroll();$('#mfaqr').src=MFA.qr;$('#mfasec').textContent=MFA.secret}catch(e){$('#mfaerr').textContent=e.message;$('#mfaerr').classList.remove('hidden')}}
+  setTimeout(()=>$('#mfac').focus(),50);return}
  if(s&&!s.notAdmin){$('#login').classList.add('hidden');$('#app').classList.remove('hidden');$('#who').textContent=s.email+(K.DEMO?' (demo)':'');go(location.hash.slice(1)||'home')}
  else{$('#login').classList.remove('hidden');$('#app').classList.add('hidden');if(s&&s.notAdmin){showErr('This account is not an admin. Ask Brandy to add it.');await A.signOut()}}
 }
@@ -145,6 +171,9 @@ $('#lf').onsubmit=async e=>{e.preventDefault();$('#lerr').classList.add('hidden'
  try{await A.signIn($('#le').value.trim(),$('#lp').value);await boot()}catch(err){showErr(/invalid/i.test(err.message)?'Wrong email or password.':err.message)}b.disabled=false};
 $('#forgot').onclick=async e=>{e.preventDefault();const m=$('#le').value.trim();if(!m)return showErr('Type your email first, then click "Forgot password".');
  try{await A.resetPassword(m);showErr('If this email is an admin, a reset link is on its way.')}catch(err){showErr(err.message)}};
+$('#mfaf').onsubmit=async e=>{e.preventDefault();const b=e.target.querySelector('button');b.disabled=true;$('#mfaerr').classList.add('hidden');
+ try{await A.mfaVerify(MFA.factorId,$('#mfac').value);await boot()}catch(err){$('#mfaerr').textContent=/invalid|expired/i.test(err.message)?'That code did not work. Wait for a new code in the app and try again.':err.message;$('#mfaerr').classList.remove('hidden')}b.disabled=false};
+$('#mfaout').onclick=async e=>{e.preventDefault();await A.signOut();boot()};
 $('#out').onclick=async()=>{await A.signOut();location.hash='';boot()};
 $('#tabs').onclick=e=>{const b=e.target.closest('button');if(b){go(b.dataset.t);$('#side').classList.remove('open')}};
 addEventListener('hashchange',()=>{const t=location.hash.slice(1);if(t&&t!==tab)go(t)});

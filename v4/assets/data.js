@@ -152,8 +152,16 @@
       if (!sb) return lsGet("session", null);
       const { data } = await sb.auth.getSession();
       if (!data.session) return null;
+      const email = data.session.user.email;
+      // two-step login: a code from an authenticator app is needed before any admin data opens
+      const { data: lvl } = await sb.auth.mfa.getAuthenticatorAssuranceLevel();
+      if (!lvl || lvl.currentLevel !== "aal2") {
+        const { data: f } = await sb.auth.mfa.listFactors();
+        const totp = (f && f.totp || []).find((x) => x.status === "verified");
+        return totp ? { email, needCode: true, factorId: totp.id } : { email, needEnroll: true };
+      }
       const ok = await sb.rpc("is_admin");
-      return ok.data ? { email: data.session.user.email } : { email: data.session.user.email, notAdmin: true };
+      return ok.data ? { email } : { email, notAdmin: true };
     },
     async signIn(email, password) {
       const sb = await client();
@@ -161,6 +169,14 @@
       must(await sb.auth.signInWithPassword({ email, password }));
       return this.session();
     },
+    async mfaEnroll() {             // returns { factorId, qr, secret } for the authenticator app
+      const sb = await client();
+      const { data: f } = await sb.auth.mfa.listFactors();
+      for (const x of (f && f.all || [])) if (x.status !== "verified") await sb.auth.mfa.unenroll({ factorId: x.id });
+      const r = must(await sb.auth.mfa.enroll({ factorType: "totp", friendlyName: "Kingz Mind admin " + Date.now().toString(36) }));
+      return { factorId: r.id, qr: r.totp.qr_code, secret: r.totp.secret };
+    },
+    async mfaVerify(factorId, code) { const sb = await client(); must(await sb.auth.mfa.challengeAndVerify({ factorId, code: String(code).replace(/\D/g, "") })); return this.session(); },
     async signOut() { const sb = await client(); if (!sb) { localStorage.removeItem(LS + "session"); return; } await sb.auth.signOut(); },
     async resetPassword(email) {
       const sb = await client(); if (!sb) return;

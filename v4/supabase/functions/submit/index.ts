@@ -128,7 +128,7 @@ Deno.serve(async (req) => {
       const isAppt = table === "appointments";
       const subject = isAppt
         ? `New visit request: ${saved.name} (${saved.service ?? "service not given"})`
-        : `New ${saved.form} enquiry: ${saved.name ?? ""} (${ref})`;
+        : `New ${saved.form}: ${saved.name ?? ""} (${ref})`;
       const rows: [string, unknown][] = isAppt
         ? [["Name", saved.name], ["Phone", saved.phone], ["Email", saved.email], ["Service", saved.service],
            ["Preferred date", saved.preferred_date], ["Preferred time", saved.preferred_time], ["Message", saved.message]]
