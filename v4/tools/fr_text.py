@@ -654,4 +654,7 @@ FR = {
     'Ask Kingz Mind to renovate or repair a home or building: roofing, plumbing, electrics, painting and finishing. Send photos for a quote.': 'Demandez à Kingz Mind de rénover ou réparer une maison ou un immeuble : toiture, plomberie, électricité, peinture et finitions. Envoyez des photos pour un devis.',
     'Since 2016': 'Depuis 2016',
     'Who we work with': 'Nos partenaires',
+
+    'Leadership': 'Direction',
+    'Meet our President': 'Notre Président',
 }

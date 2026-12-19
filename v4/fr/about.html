@@ -6,7 +6,7 @@
 <meta content="Kingz Mind Construction, dirigée par Njang Raphael Agbor : terrains, construction, location, gestion immobilière et rénovation à travers l'Afrique." name="description"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Jost:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
-<link href="../assets/site.css?v=5.1" rel="stylesheet"/>
+<link href="../assets/site.css?v=5.2" rel="stylesheet"/>
 <link href="../favicon.ico" rel="icon" sizes="any"/><link href="../img/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/><link href="../apple-touch-icon.png" rel="../apple-touch-icon"/><link href="../site.webmanifest" rel="manifest"/><meta content="#0C0C0C" name="theme-color"/>
 <meta content="website" property="og:type"/><meta content="Kingz Mind Construction" property="og:site_name"/><meta content="À propos · Kingz Mind Construction" property="og:title"/><meta content="Kingz Mind Construction, dirigée par Njang Raphael Agbor : terrains, construction, location, gestion immobilière et rénovation à travers l'Afrique." property="og:description"/><meta content="https://ralph-preview.vercel.app/v4/img/og-image.jpg" property="og:image"/><meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/><meta content="summary_large_image" name="twitter:card"/>
 <script src="../assets/lang.js?v=1"></script>
@@ -89,7 +89,7 @@
 </div></section>
 <!-- 8. team (carousel) -->
 <section class="sec dark"><div class="wrap">
-<p class="cap-s fade">Notre équipe</p><h2 class="fade">Les personnes derrière Kingz Mind</h2>
+<p class="cap-s fade">Direction</p><h2 class="fade">Notre Président</h2>
 <p class="fade" style="max-width:640px;font-weight:300">Des professionnels qualifiés et expérimentés qui visent des clients satisfaits et des relations durables. Chaque branche de l'entreprise est dirigée par un spécialiste.</p>
 <div class="team fade" id="team"><div class="ph" id="tph"></div><div class="tx"><h3 id="tn"></h3><div class="role" id="tr"></div><p id="tb"></p><div class="dots" id="td"></div></div></div>
 <div class="tnav"><button aria-label="Personne précédente" id="tp">←</button><button aria-label="Personne suivante" id="tnx">→</button></div>
@@ -114,16 +114,11 @@
 <div class="ngrid" id="latest"></div>
 </div></section>
 </main>
-<script src="../assets/config.js?v=5.1"></script><script src="../assets/demo-data.js?v=5.1"></script><script src="../assets/data.js?v=5.1"></script><script src="../assets/site.js?v=5.1"></script>
+<script src="../assets/config.js?v=5.1"></script><script src="../assets/demo-data.js?v=5.1"></script><script src="../assets/data.js?v=5.1"></script><script src="../assets/site.js?v=5.2"></script>
 <script>
 /* team: edit this list when Ralph sends names, roles, bios and photos */
 const TEAM=[
- {name:'Njang Raphael Agbor',role:'Président',photo:'../img/ralph.jpg',bio:'Njang Raphael Agbor a fondé Kingz Mind en 2016 et dirige l’entreprise, de l’achat du terrain à la remise des clés.'},
- {name:'Nom à venir',role:'Directeur des opérations',photo:'',bio:'Dirige les opérations quotidiennes sur nos chantiers et nos services.'},
- {name:'Nom à venir',role:'Responsable commercial',photo:'',bio:'S’occupe des clients, des contrats et de l’aspect commercial de chaque projet.'},
- {name:'Nom à venir',role:'Ingénieur principal',photo:'',bio:'Dirige notre équipe technique : chefs de projet, métreurs et responsables sécurité.'},
- {name:'Nom à venir',role:'Chef de projet',photo:'',bio:'Planifie chaque chantier et veille aux délais, avec le conducteur de travaux.'},
- {name:'Nom à venir',role:'Responsable administratif',photo:'',bio:'Gère le bureau, les rendez-vous et les dossiers clients.'}
+ {name:'Njang Raphael Agbor',role:'Président',photo:'../img/ralph.jpg',bio:'Njang Raphael Agbor a fondé Kingz Mind en 2016 et dirige l’entreprise, de l’achat du terrain à la remise des clés.'}
 ];
 let ti=0;const tph=document.getElementById('tph'),dots=document.getElementById('td');
 dots.innerHTML=TEAM.map(()=>'<i></i>').join('');
@@ -132,6 +127,7 @@ function showT(){const t=TEAM[ti];tph.style.backgroundImage=t.photo?`url("${t.ph
  [...dots.children].forEach((d,i)=>d.classList.toggle('on',i===ti))}
 document.getElementById('tp').onclick=()=>{ti=(ti-1+TEAM.length)%TEAM.length;showT()};
 document.getElementById('tnx').onclick=()=>{ti=(ti+1)%TEAM.length;showT()};showT();
+if(TEAM.length<2){document.querySelector('.tnav').hidden=true;dots.hidden=true}
 document.querySelectorAll('[data-careers]').forEach(a=>{a.href=KM.wa('Bonjour Kingz Mind, je souhaite rejoindre votre équipe. Je peux envoyer mon CV ici.');a.target='_blank';a.rel='noopener'});
 
 (async()=>{const box=document.getElementById('latest');
